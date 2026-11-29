@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><script src="mimee-app.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clover Font Converter · .clfont</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f5ff;--card:#fff;--ink:#12324a;--mut:#5b7a92;--pri:#1ea1ff;--pri2:#8fd6ff;--line:#cfe8fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Prompt,system-ui,sans-serif;background:linear-gradient(180deg,#d4efff,var(--bg) 260px);color:var(--ink)}
+.w{max-width:760px;margin:0 auto;padding:18px 14px 50px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+h1{font-size:22px;margin:6px 0 2px;font-weight:600}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.lang{border:1px solid var(--pri);background:#fff;color:var(--pri);border-radius:20px;padding:5px 14px;font:inherit;cursor:pointer;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 14px rgba(30,161,255,.08)}
+h2{font-size:16px;margin:0 0 10px;color:#0b6db8;font-weight:600}
+label{display:block;margin:7px 0;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:6px 16px}
+.row label{display:flex;gap:6px;align-items:center;margin:3px 0}
+input[type=file]{width:100%;font:inherit;font-size:13px;padding:8px;border:1px dashed var(--pri2);border-radius:10px;background:#f4fbff}
+input[type=text],textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px}
+input[type=checkbox],input[type=radio]{accent-color:var(--pri);width:17px;height:17px}
+.hint{color:var(--mut);font-size:12.5px}
+button.go{background:var(--pri);color:#fff;border:0;border-radius:14px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+button.go:disabled{background:#b9ddf5;cursor:default}
+button.alt{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
+pre{background:#f1f9ff;border-radius:10px;padding:10px;font-size:12.5px;white-space:pre-wrap;max-height:200px;overflow:auto;margin:8px 0}
+.pv{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+canvas{image-rendering:pixelated;display:block}
+</style></head><body><div class="w">
+<header><div><h1 data-t="title"></h1><p class="sub" data-t="sub"></p></div><button class="lang" id="lb">EN</button></header>
+
+<div class="card"><h2 data-t="s1"></h2>
+<label><span data-t="reg"></span><input type="file" id="fReg" accept=".ttf,.otf,.woff,.woff2"></label>
+<label><span data-t="bold"></span><input type="file" id="fBold" accept=".ttf,.otf,.woff,.woff2"></label>
+<label><span data-t="jreg"></span><input type="file" id="fJReg" accept=".ttf,.otf,.woff,.woff2"></label>
+<label><span data-t="jbold"></span><input type="file" id="fJBold" accept=".ttf,.otf,.woff,.woff2"></label>
+<p class="hint" data-t="jhint"></p>
+<p class="hint" data-t="noF"></p></div>
+
+<div class="card"><h2 data-t="s2"></h2>
+<b style="font-size:14px" data-t="sizes"></b>
+<div class="row" id="sz"><label><input type="checkbox" value="20">20</label><label><input type="checkbox" value="24" checked>24</label><label><input type="checkbox" value="28" checked>28</label><label><input type="checkbox" value="32" checked>32</label><label><input type="checkbox" value="36">36</label></div>
+<label><span data-t="extra"></span><input type="text" id="szx" placeholder="40, 44"></label>
+<b style="font-size:14px" data-t="styles"></b>
+<div class="row"><label><input type="checkbox" id="stR" checked>Regular</label><label><input type="checkbox" id="stB" checked>Bold</label></div>
+<b style="font-size:14px" data-t="depth"></b>
+<div class="row"><label><input type="radio" name="bits" value="1"><span data-t="b1"></span></label><label><input type="radio" name="bits" value="2" checked><span data-t="b2"></span></label></div>
+<label><span data-t="weight"></span> <span id="thv">128</span><input type="range" id="thr" min="60" max="200" value="128" style="width:100%;accent-color:#1ea1ff"></label>
+<label><span data-t="shp"></span> <span id="shv">0</span><input type="range" id="shp" min="0" max="100" value="0" style="width:100%;accent-color:#1ea1ff"></label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fix" checked><span data-t="fix"></span></label>
+<b style="font-size:14px" data-t="cl"></b>
+<div class="row"><label><input type="radio" name="cl" value="B" checked><span data-t="clB"></span></label><label><input type="radio" name="cl" value="A"><span data-t="clA"></span></label></div></div>
+
+<div class="card"><h2 data-t="s3"></h2>
+<div class="row">
+<label><input type="checkbox" data-cs="thai" checked><span data-t="thai"></span></label>
+<label><input type="checkbox" data-cs="latin" checked><span data-t="latin"></span></label>
+<label><input type="checkbox" data-cs="punct" checked><span data-t="punct"></span></label>
+<label><input type="checkbox" data-cs="latin1"><span data-t="latin1"></span></label>
+<label><input type="checkbox" data-cs="latinX"><span data-t="latinX"></span></label>
+<label><input type="checkbox" data-cs="viet"><span data-t="viet"></span></label>
+<label><input type="checkbox" data-cs="cyr"><span data-t="cyr"></span></label>
+<label><input type="checkbox" data-cs="greek"><span data-t="greek"></span></label>
+<label><input type="checkbox" data-cs="kana"><span data-t="kana"></span></label></div>
+<label><span data-t="custom"></span><textarea id="cust" rows="2" placeholder="U+0600-06FF  ©®™"></textarea></label>
+<label><span data-t="loadch"></span><input type="file" id="chf" accept=".txt,text/plain"></label></div>
+
+<div class="card"><h2 data-t="s4"></h2>
+<label><span data-t="name"></span><input type="text" id="fname" value="sarabun"></label>
+<button class="go" id="go" data-t="go"></button><button class="go alt" id="dl" disabled data-t="dl"></button>
+<pre id="log"></pre>
+<div id="pvbox" hidden><b style="font-size:14px" data-t="prev"></b>
+<div class="row"><select id="pvs" style="font:inherit;padding:4px;border-radius:8px;border:1px solid var(--line)"></select><input type="text" id="pvt" value="ที่นี่ น้ำใจ ปู่ ผู้ หนึ่ง ก็ Hello 2026 ライブラリ 設定" style="flex:1;min-width:180px"></div>
+<div class="pv"><canvas id="pc"></canvas></div></div>
+<p class="hint" data-t="fmt"></p></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={th:{
+title:'ตัวแปลงฟอนต์ Clover Reader',sub:'แปลง TTF/OTF เป็นไฟล์ .clfont (บิตแมป 1 หรือ 2 บิต) สำหรับใส่ใน SD card',
+s1:'1 · เลือกไฟล์ฟอนต์',reg:'ตัวปกติ (Regular)',bold:'ตัวหนา (Bold) — ไม่ใส่ก็ได้ จะใช้ตัวหนาเทียมแทน',noF:'ถ้าไม่เลือกไฟล์ จะใช้ฟอนต์ Prompt จาก Google Fonts สำหรับทดลอง',
+jreg:'ฟอนต์สำรอง (เช่น ญี่ปุ่น) ตัวปกติ — ไม่ใส่ก็ได้',jbold:'ฟอนต์สำรอง ตัวหนา — ไม่ใส่ก็ได้',jhint:'อักขระที่ฟอนต์หลักไม่มี (เช่น ญี่ปุ่น) จะวาดจากฟอนต์สำรองนี้ ทำให้รวมไทย + ญี่ปุ่นไว้ใน .clfont ไฟล์เดียวได้',kana:'ญี่ปุ่น: ฮิรางานะ/คาตาคานะ/เครื่องหมาย',loadch:'โหลดอักขระจากไฟล์ .txt (เช่น lang/ja_chars.txt)',
+s2:'2 · ขนาดและรูปแบบ',sizes:'ขนาด (px)',extra:'ขนาดอื่นเพิ่มเติม คั่นด้วยจุลภาค',styles:'สไตล์',depth:'ความลึกบิต',b1:'1 บิต (ขาว-ดำ ไฟล์เล็ก)',b2:'2 บิต (เทา 4 ระดับ คมนุ่ม)',
+weight:'ความเข้มของเส้น (น้อย = หนา):',shp:'ความคมของขอบ (0 = นุ่มเดิม, มาก = คมแต่หยักขึ้น):',fix:'ป้องกันสระ/วรรณยุกต์ลอย (ดึงเข้าหาพยัญชนะ)',cl:'ชุดสระ/วรรณยุกต์ซ้อนกัน',clA:'ครบทุกแบบ (ไฟล์ใหญ่)',clB:'ย่อ เฉพาะที่ใช้บ่อย (แนะนำ)',
+s3:'3 · ภาษา/อักขระ',thai:'ไทย',latin:'อังกฤษ (ASCII)',punct:'เครื่องหมาย “ ” … – — • €',latin1:'ละติน-1 (é ñ ©)',latinX:'ละตินขยาย',viet:'เวียดนาม',cyr:'ซีริลลิก',greek:'กรีก',
+custom:'เพิ่มเอง: พิมพ์อักขระ หรือช่วงโค้ด เช่น U+0600-06FF คั่นด้วยเว้นวรรค',
+s4:'4 · แปลงและบันทึก',name:'ชื่อไฟล์ (ไม่ต้องใส่นามสกุล)',go:'แปลงฟอนต์',dl:'ดาวน์โหลด .clfont',prev:'ตัวอย่างผลลัพธ์',
+fmt:'รูปแบบ CLF1 (little-endian): หัว 16B "CLF1",bpp,nSets · ดัชนีชุดละ 24B (สไตล์,ขนาด,lh,asc,n,tabOff,bmpOff,bmpLen) · ตารางกลิฟ 16B (key,off,adv,w,h,xo,yo) เรียงตาม key · key เหมือน thKey() ใน thai.h · บิตแมป MSB ก่อน แถวละ ceil(w*bpp/8) ไบต์ ค่า 0=พื้น',
+noFont:'โหลดฟอนต์ไม่สำเร็จ',pick:'เลือกอย่างน้อย 1 ขนาด 1 สไตล์',busy:'กำลังแปลง',done:'เสร็จ',set:'ชุด',glyphs:'กลิฟ',big:'⚠ กลิฟเกิน 8000 (ดัชนีกิน RAM เกิน 32 KB)'},
+en:{
+title:'Clover Reader Font Converter',sub:'Convert TTF/OTF to .clfont (1-bit or 2-bit bitmap) for the SD card',
+s1:'1 · Font files',reg:'Regular',bold:'Bold — optional, faux bold is used if empty',noF:'With no file chosen, Prompt from Google Fonts is used as a test font',
+jreg:'Fallback font (e.g. Japanese) Regular — optional',jbold:'Fallback font Bold — optional',jhint:'Characters missing from the main font (e.g. Japanese) are drawn from this fallback, so Thai + Japanese fit in one .clfont',kana:'Japanese: hiragana / katakana / punctuation',loadch:'Load characters from a .txt file (e.g. lang/ja_chars.txt)',
+s2:'2 · Sizes and format',sizes:'Sizes (px)',extra:'Other sizes, comma separated',styles:'Styles',depth:'Bit depth',b1:'1-bit (black/white, small)',b2:'2-bit (4 gray levels, smoother)',
+weight:'Stroke threshold (lower = bolder):',shp:'Edge sharpness (0 = soft as before, higher = crisper but more jagged):',fix:'Prevent floating vowels/tone marks (pull toward the consonant)',cl:'Stacked vowel/tone clusters',clA:'All combinations (large)',clB:'Compact, common ones (recommended)',
+s3:'3 · Languages / characters',thai:'Thai',latin:'English (ASCII)',punct:'Punctuation “ ” … – — • €',latin1:'Latin-1 (é ñ ©)',latinX:'Latin Extended',viet:'Vietnamese',cyr:'Cyrillic',greek:'Greek',
+custom:'Add your own: characters or code ranges like U+0600-06FF, space separated',
+s4:'4 · Convert and save',name:'File name (no extension)',go:'Convert',dl:'Download .clfont',prev:'Result preview',
+fmt:'CLF1 format (little-endian): 16B header "CLF1",bpp,nSets · 24B index per set (style,size,lh,asc,n,tabOff,bmpOff,bmpLen) · 16B glyph records (key,off,adv,w,h,xo,yo) sorted by key · key matches thKey() in thai.h · bitmap MSB first, ceil(w*bpp/8) bytes per row, 0 = background',
+noFont:'Could not load the font',pick:'Pick at least one size and one style',busy:'Converting',done:'Done',set:'Set',glyphs:'glyphs',big:'⚠ over 8000 glyphs (index uses >32 KB RAM)'}};
+let L='th';const t=k=>T[L][k];
+function tr(){$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.documentElement.lang=L;$('#lb').textContent=L==='th'?'EN':'ไทย'}
+$('#lb').onclick=()=>{L=L==='th'?'en':'th';tr()};tr();
+$('#thr').oninput=e=>$('#thv').textContent=e.target.value;
+$('#shp').oninput=e=>$('#shv').textContent=e.target.value;
+
+const CS={latin:[[0x20,0x7E]],latin1:[[0xA0,0xFF]],latinX:[[0x100,0x17F]],viet:[[0x1A0,0x1A1],[0x1AF,0x1B0],[0x1EA0,0x1EF9]],punct:[[0x2010,0x2027],[0x2030,0x203A],[0x20AC,0x20AC],[0x2122,0x2122]],cyr:[[0x400,0x4FF]],greek:[[0x370,0x3FF]],kana:[[0x3000,0x30FF],[0xFF01,0xFF5E]]};
+const UV=[0xE31,0xE34,0xE35,0xE36,0xE37],LV=[0xE38,0xE39,0xE3A],TN=[0xE48,0xE49,0xE4A,0xE4B],MO=[0xE47,0xE4C,0xE4D,0xE4E];
+const COMMON=[...'กขคงจชซดตทนบปผฝพฟมยรลวสหอฮ'].map(c=>c.codePointAt(0));
+const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const isMark=c=>c===0xE31||(c>=0xE34&&c<=0xE3A)||(c>=0xE47&&c<=0xE4E);
+function key(c){if(c.length===1&&c[0]<0xE00)return c[0];let k=0x10000000;c.forEach((x,i)=>k|=((x-0xE00)<<(7*i)));return k>>>0}
+function clusters(full){const o=[];
+ for(let c=0xE01;c<=0xE2E;c++){const cm=COMMON.includes(c);o.push([c]);
+  for(const m of[...UV,...LV,...TN,...MO])o.push([c,m]);
+  for(const l of LV.slice(0,2))for(const n of TN)o.push([c,l,n]);   // สระล่าง (ุ ู) + วรรณยุกต์ เช่น ผู้ ปู่ คุ้ม ยุ่ง — ใส่ให้ทุกพยัญชนะ
+  if(full||cm){for(const u of UV)for(const n of TN)o.push([c,u,n]);for(const n of TN)o.push([c,n,0xE33])}
+  if(full){for(const u of UV.slice(1))o.push([c,u,0xE4C])}}
+ return o}
+function plan(){const list=[],seen=new Set(),add=a=>{const k=key(a);if(!seen.has(k)){seen.add(k);list.push([k,a])}};
+ add([0x20]);add([0x3F]);
+ $$('[data-cs]:checked').forEach(e=>{const c=e.dataset.cs;
+  if(c==='thai'){clusters($('input[name=cl]:checked').value==='A').forEach(add);[0xE2F,0xE30,0xE32,0xE33,0xE3F,...rng(0xE40,0xE46),...rng(0xE50,0xE5B)].forEach(x=>add([x]))}
+  else CS[c].forEach(([a,b])=>{for(let x=a;x<=b;x++)add([x])})});
+ $('#cust').value.split(/[\s,]+/).filter(Boolean).forEach(s=>{const m=s.match(/^U\+([0-9a-f]+)(?:-(?:U\+)?([0-9a-f]+))?$/i);
+  if(m){const a=parseInt(m[1],16),b=m[2]?parseInt(m[2],16):a;for(let x=a;x<=Math.min(b,a+0x2000,0xFFFF);x++)add([x])}
+  else for(const ch of s){const x=ch.codePointAt(0);if(x<=0xFFFF)add([x])}});
+ return list.sort((a,b)=>a[0]-b[0])}
+
+let FAM='Prompt',SETS=[],BLOB=null;
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+function draw(s,size,bold){const W=Math.ceil(size*3);if(cv.width!==W){cv.width=W;cv.height=W}else cx.clearRect(0,0,W,W);
+ cx.font=(bold?'bold ':'')+size+'px '+FAM+',sans-serif';cx.textBaseline='alphabetic';cx.fillStyle='#000';
+ const pad=Math.round(size*.8),base=Math.round(size*2);cx.fillText(s,pad,base);
+ return{d:cx.getImageData(0,0,W,W).data,W,pad,base,adv:Math.round(cx.measureText(s).width)}}
+let SHP=0;   // 0..1 ความคมขอบ: ดันค่าความทึบ (alpha) ออกจาก 50% -> ขอบเทากลางน้อยลง เส้นบางเข้มขึ้น
+function quant(d,n,bits,thr){const lv=new Uint8Array(n),k=128/thr,c=1+SHP*2;
+ for(let i=0;i<n;i++){let a=Math.min(255,d[i*4+3]*k)/255;if(SHP>0)a=Math.min(1,Math.max(0,.5+(a-.5)*c));a*=255;lv[i]=bits===1?(a>=128?1:0):Math.round(a/85)}return lv}
+const bbCache={};
+function baseBox(c,size,bold,bits,thr){const id=c+'_'+size+bold+'_'+bits+'_'+thr+'_'+SHP;if(bbCache[id])return bbCache[id];
+ const r=draw(String.fromCodePoint(c),size,bold),lv=quant(r.d,r.W*r.W,bits,thr);let t=r.W,b=-1;
+ for(let y=0;y<r.W;y++)for(let x=0;x<r.W;x++)if(lv[y*r.W+x]){if(y<t)t=y;b=y}
+ return bbCache[id]={t,b}}
+function glyph(cps,size,bold,bits,thr,fix){
+ const r=draw(String.fromCodePoint(...cps),size,bold),W=r.W,lv=quant(r.d,W*W,bits,thr),k=key(cps);
+ let t=W,b=-1,l=W,rt=-1;const ri=new Uint8Array(W);
+ for(let y=0;y<W;y++)for(let x=0;x<W;x++)if(lv[y*W+x]){ri[y]=1;if(y<t)t=y;b=y;if(x<l)l=x;if(x>rt)rt=x}
+ if(b<0)return{k,adv:r.adv,w:0,h:0,xo:0,yo:0,lv:new Uint8Array(0)};
+ let rows=[],del=0;
+ if(fix&&cps.length>1&&cps[0]>=0xE01&&cps[0]<=0xE2E){const bx=baseBox(cps[0],size,bold,bits,thr),gap=Math.max(1,Math.round(size*.05));let run=0;
+  for(let y=t;y<=b;y++){if(!ri[y]&&(y<bx.t||y>bx.b)){run++;if(run>gap){if(y<bx.t)del++;continue}}else run=0;rows.push(y)}}
+ else for(let y=t;y<=b;y++)rows.push(y);
+ const w=rt-l+1,h=rows.length,o=new Uint8Array(w*h);
+ rows.forEach((y,i)=>{for(let x=0;x<w;x++)o[i*w+x]=lv[y*W+l+x]});
+ const cl=v=>Math.max(-128,Math.min(127,v));
+ return{k,adv:Math.min(255,r.adv),w:Math.min(255,w),h:Math.min(255,h),xo:cl(l-r.pad),yo:cl(t+del-r.base),lv:o}}
+function pack(g,bits){const rb=Math.ceil(g.w*bits/8),o=new Uint8Array(rb*g.h);
+ for(let y=0;y<g.h;y++)for(let x=0;x<g.w;x++){const v=g.lv[y*g.w+x];if(v){const bp=x*bits;o[y*rb+(bp>>3)]|=v<<(8-bits-(bp&7))}}return o}
+const tick=()=>new Promise(r=>setTimeout(r));
+const log=s=>{$('#log').textContent+=s+'\n'};
+
+$('#go').onclick=async()=>{
+ const sizes=[...$$('#sz input:checked').map(e=>+e.value),...$('#szx').value.split(/[\s,]+/).map(Number).filter(n=>n>=8&&n<=96)];
+ const styles=[$('#stR').checked?0:null,$('#stB').checked?1:null].filter(v=>v!==null);
+ $('#log').textContent='';if(!sizes.length||!styles.length){log(t('pick'));return}
+ $('#go').disabled=true;$('#dl').disabled=true;
+ try{
+  const fr=$('#fReg').files[0],fb=$('#fBold').files[0];
+  if(fr){const a=new FontFace('CLF',await fr.arrayBuffer(),{weight:'400'});await a.load();document.fonts.add(a);
+   if(fb){const b=new FontFace('CLF',await fb.arrayBuffer(),{weight:'700'});await b.load();document.fonts.add(b)}FAM='"CLF"'}
+  else{FAM='Prompt';await Promise.all([document.fonts.load('24px Prompt','กA'),document.fonts.load('bold 24px Prompt','กA')])}
+  const jr=$('#fJReg').files[0],jb=$('#fJBold').files[0];   // ฟอนต์สำรอง: ตัวที่ฟอนต์หลักไม่มีจะตกมาวาดจากตัวนี้
+  if(jr){const a=new FontFace('CLFJ',await jr.arrayBuffer(),{weight:'400'});await a.load();document.fonts.add(a);
+   if(jb){const b=new FontFace('CLFJ',await jb.arrayBuffer(),{weight:'700'});await b.load();document.fonts.add(b)}FAM+=',"CLFJ"'}
+ }catch(e){log(t('noFont')+': '+e.message);$('#go').disabled=false;return}
+ SHP=+$('#shp').value/100;
+ const bits=+$('input[name=bits]:checked').value,thr=+$('#thr').value,fix=$('#fix').checked,items=plan();
+ SETS=[];
+ for(const st of styles)for(const size of [...new Set(sizes)].sort((a,b)=>a-b)){
+  const m=(draw('Ag',size,st===1),cx.measureText('Ag')),asc=Math.ceil(m.fontBoundingBoxAscent||size),lh=asc+Math.ceil(m.fontBoundingBoxDescent||size*.4),gl=[];
+  for(let i=0;i<items.length;i++){gl.push(glyph(items[i][1],size,st===1,bits,thr,fix));if(i%150===0){log.last||0;$('#go').textContent=t('busy')+' '+(st?'B':'R')+size+' '+Math.round(i*100/items.length)+'%';await tick()}}
+  const bm=[],seen=new Map();let off=0;
+  gl.forEach(g=>{const d=pack(g,bits);if(!d.length){g.off=0;return}const id=String.fromCharCode.apply(null,d);
+   if(!seen.has(id)){seen.set(id,off);bm.push(d);off+=d.length}g.off=seen.get(id)});
+  const set={st,size,lh:Math.min(255,lh),asc:Math.min(255,asc),gl,bm,bmLen:off};SETS.push(set);
+  log(`${t('set')} ${st?'Bold':'Regular'} ${size}px: ${gl.length} ${t('glyphs')}, ${(off/1024).toFixed(1)} KB ${gl.length>8000?t('big'):''}`)}
+ $('#go').textContent=t('go');
+ const al=n=>(n+3)&~3;let pos=16+SETS.length*24;
+ SETS.forEach(s=>{s.tab=pos;pos=al(pos+s.gl.length*16);s.bo=pos;pos=al(pos+s.bmLen)});
+ const buf=new ArrayBuffer(pos),dv=new DataView(buf),u8=new Uint8Array(buf);
+ u8.set([0x43,0x4C,0x46,0x31,bits,SETS.length]);dv.setUint16(6,fix?1:0,true);
+ SETS.forEach((s,i)=>{const p=16+i*24;dv.setUint8(p,s.st);dv.setUint8(p+1,s.size);dv.setUint8(p+2,s.lh);dv.setUint8(p+3,s.asc);
+  dv.setUint16(p+4,s.gl.length,true);dv.setUint32(p+8,s.tab,true);dv.setUint32(p+12,s.bo,true);dv.setUint32(p+16,s.bmLen,true);
+  s.gl.forEach((g,j)=>{const q=s.tab+j*16;dv.setUint32(q,g.k,true);dv.setUint32(q+4,g.off,true);dv.setUint8(q+8,g.adv);dv.setUint8(q+9,g.w);dv.setUint8(q+10,g.h);dv.setInt8(q+11,g.xo);dv.setInt8(q+12,g.yo)});
+  let o=s.bo;s.bm.forEach(d=>{u8.set(d,o);o+=d.length})});
+ BLOB=new Blob([buf],{type:'application/octet-stream'});BITS=bits;
+ log(`${t('done')}: ${(pos/1024).toFixed(1)} KB, ${bits}-bit`);
+ $('#dl').disabled=false;$('#go').disabled=false;
+ $('#pvs').innerHTML=SETS.map((s,i)=>`<option value="${i}">${s.st?'Bold':'Regular'} ${s.size}px</option>`).join('');$('#pvbox').hidden=false;preview()};
+let BITS=2;
+$('#chf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const tx=(await f.text()).replace(/[\s\uFEFF]/g,'');$('#cust').value=($('#cust').value+' '+tx).trim()};
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(BLOB);a.download=($('#fname').value.trim()||'font')+'.clfont';a.click()};
+function preview(){const s=SETS[+$('#pvs').value];if(!s)return;const S=3,mp=new Map(s.gl.map(g=>[g.k,g]));
+ const cps=[...$('#pvt').value].map(c=>c.codePointAt(0)),out=[];
+ for(let i=0;i<cps.length;i++){const a=[cps[i]];
+  if(a[0]>=0xE01&&a[0]<=0xE2E){while(i+1<cps.length&&a.length<3&&isMark(cps[i+1]))a.push(cps[++i]);if(a.length>1&&a[a.length-1]>=0xE48&&a[a.length-1]<=0xE4B&&cps[i+1]===0xE33&&a.length<4)a.push(cps[++i])}
+  let n=a.length,g;while(n>=1&&!(g=mp.get(key(a.slice(0,n)))))n--;out.push(g||mp.get(63))}
+ const W=out.reduce((x,g)=>x+(g?g.adv:0),0)+20,H=s.lh+20,c=$('#pc');c.width=W*S;c.height=H*S;const q=c.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,c.width,c.height);
+ const mx=BITS===1?1:3;let x=10;
+ for(const g of out){if(!g)continue;for(let yy=0;yy<g.h;yy++)for(let xx=0;xx<g.w;xx++){const v=g.lv[yy*g.w+xx];if(v){const gr=Math.round(255-v*255/mx);q.fillStyle=`rgb(${gr},${gr},${gr})`;q.fillRect((x+g.xo+xx)*S,(10+s.asc+g.yo+yy)*S,S,S)}}x+=g.adv}}
+$('#pvs').onchange=preview;$('#pvt').oninput=preview;
+</script><style id="mimee-css">#mimee-foot{text-align:center;padding:22px 12px calc(26px + env(safe-area-inset-bottom,0px))}#mimee-foot span{display:inline-block;background:#fff0f7;color:#c21f77;border:1.5px solid #ffc4de;border-radius:999px;padding:6px 16px;font:600 14px/1.4 Prompt,"IBM Plex Sans Thai",system-ui,sans-serif}#mimee-home{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147482000;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #ffb3d6;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:22px;text-decoration:none}</style><div id="mimee-foot"><span>Made with 🩷 by Mimee</span></div><a id="mimee-home" href="index.html" aria-label="กลับเมนู">🏠</a></body></html>

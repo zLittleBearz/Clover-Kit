@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clover Kit · by Mimee</title>
+<script src="config.js"></script>
+<script src="mimee-app.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4fbff;--top:#cfe9ff;--fg:#1c3354;--mut:#56708f;--line:#cde2f4;--pink:#d92d87;--pinks:#ffe3f0;--sky:#2a7fd0;--skys:#e3f2ff}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:linear-gradient(180deg,var(--top),var(--bg) 260px) no-repeat,var(--bg);color:var(--fg);
+  font-family:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 12px}
+header{text-align:center;padding:12px 0 22px}
+.logo{font-size:54px;line-height:1}
+h1{font-family:Prompt,"IBM Plex Sans Thai",sans-serif;font-weight:600;font-size:28px;margin:8px 0 4px}
+h1 span{color:var(--pink)}
+.sub{color:var(--mut);font-size:15px;margin:0}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;
+  text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(42,127,208,.08);min-height:84px;-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.98);border-color:var(--pink);background:var(--pinks)}
+.ic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--skys);display:flex;align-items:center;justify-content:center;font-size:28px}
+.card b{display:block;font-family:Prompt,"IBM Plex Sans Thai",sans-serif;font-weight:600;font-size:17px}
+.card small{display:block;color:var(--mut);font-size:13.5px;line-height:1.4;margin-top:2px}
+.tag{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:600;color:#8a1b57;background:var(--pinks);border-radius:999px;padding:2px 9px}
+.note{color:var(--mut);font-size:13px;line-height:1.5;text-align:center;margin:18px 6px 0}
+#mimee-foot{text-align:center;padding:22px 12px calc(26px + env(safe-area-inset-bottom,0px))}
+#mimee-foot span{display:inline-block;background:#fff0f7;color:#c21f77;border:1.5px solid #ffc4de;border-radius:999px;padding:6px 16px;font:600 14px/1.4 Prompt,"IBM Plex Sans Thai",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🍀</div>
+    <h1>Clover <span>Kit</span></h1>
+    <p class="sub">for Clover Reader · Xteink X4</p>
+  </header>
+  <main class="grid">
+    <a class="card" href="font.html"><div class="ic">🔤</div><div><b>Font Converter</b><small>แปลงฟอนต์เป็นไฟล์ .clfont</small></div></a>
+    <a class="card" href="pdf.html"><div class="ic">📄</div><div><b>PDF Converter</b><small>แปลง PDF เป็น CPDF สำหรับอ่านบนเครื่อง</small></div></a>
+    <a class="card" href="meta.html"><div class="ic">🏷️</div><div><b>Meta Editor</b><small>แก้ข้อมูลหนังสือ EPUB / CPDF</small></div></a>
+    <a class="card" href="sdusb.html" data-ext="sdusb.html"><div class="ic">💾</div><div><b>SD ผ่าน USB</b><small>ดู/โหลด/ส่งไฟล์ใน SD การ์ดของเครื่อง</small><span class="tag">เปิดใน Chrome</span></div></a>
+    <a class="card" href="flasher.html" data-ext="flasher.html"><div class="ic">⚡</div><div><b>Flasher &amp; Serial</b><small>แฟลชเฟิร์มแวร์ + ดู Serial monitor</small><span class="tag">เปิดใน Chrome</span></div></a>
+  </main>
+  <p class="note">เมนูที่มีป้าย “เปิดใน Chrome” ต้องใช้ WebUSB ซึ่งแอพตัวนี้ทำเองไม่ได้ จึงเด้งไปเปิดใน Chrome ให้ (ต้องมีเน็ต)</p>
+  <div id="mimee-foot"><span>Made with 🩷 by Mimee</span></div>
+</div>
+<script>
+document.querySelectorAll('[data-ext]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var C=window.Capacitor;
+    if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;   // บนเว็บ: เปิดหน้าตามปกติ
+    e.preventDefault();
+    var base=(window.MIMEE_PAGES_BASE||'').trim();
+    if(!base){alert('ยังไม่ได้ตั้งค่า GitHub Pages\nแก้ไฟล์ docs/config.js แล้วใส่ลิงก์เว็บของ repo นี้');return}
+    window.MimeeApp.openExternal(base+a.getAttribute('data-ext'));
+  });
+});
+</script>
+<style id="mimee-css">#mimee-foot{text-align:center;padding:22px 12px calc(26px + env(safe-area-inset-bottom,0px))}#mimee-foot span{display:inline-block;background:#fff0f7;color:#c21f77;border:1.5px solid #ffc4de;border-radius:999px;padding:6px 16px;font:600 14px/1.4 Prompt,"IBM Plex Sans Thai",system-ui,sans-serif}#mimee-home{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147482000;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #ffb3d6;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:22px;text-decoration:none}</style></body>
+</html>

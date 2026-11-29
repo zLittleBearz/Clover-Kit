@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><script src="mimee-app.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clover PDF Converter · CPDF Tools for Clover Reader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f5ff;--bg2:#cfe9ff;--blue:#2a9bff;--blue2:#0c6fd1;--ink:#0e3252;--mut:#5d7f9c;--card:#fff;--line:#bfdcf5}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Prompt',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,#7cc8ff,#bfe6ff 60%,#e1f3ff);padding:28px 20px 24px}
+header h1{margin:0;font-size:30px;font-weight:600;color:#06375e}
+header p{margin:4px 0 0;color:#18517f;font-size:15px}
+main{max-width:1180px;margin:0 auto;padding:18px 14px 60px}
+#drop{display:block;text-align:center;border:2px dashed var(--blue);border-radius:20px;background:#f6fbff;padding:34px 16px;cursor:pointer;transition:.15s}
+#drop.on,#drop:hover{background:#fff;border-color:var(--blue2)}
+#drop b{font-size:19px;font-weight:600;color:var(--blue2)}
+#drop small{display:block;color:var(--mut);margin-top:4px}
+#work{display:grid;gap:16px;margin-top:16px}
+@media(min-width:900px){#work{grid-template-columns:320px 1fr;align-items:start}aside{position:sticky;top:12px}}
+.box{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 4px 18px rgba(42,155,255,.14)}
+.box h2{margin:0 0 10px;font-size:16px;font-weight:600}
+.box h2:not(:first-child){margin-top:16px;padding-top:14px;border-top:1px solid var(--bg2)}
+label.f{display:block;margin:8px 0;font-size:14px}
+select,input[type=text]{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fbfeff;color:var(--ink)}
+label.r{display:grid;grid-template-columns:1fr auto;font-size:14px;margin:8px 0 0}
+label.r input{grid-column:1/3;accent-color:var(--blue)}
+label.r output{color:var(--blue2);font-weight:500}
+label.c{display:flex;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+input[type=checkbox]{accent-color:var(--blue);width:18px;height:18px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:9px 14px;background:var(--bg2);color:var(--blue2);font-weight:500}
+button:hover{background:#b9ddff}
+button.go{width:100%;background:var(--blue);color:#fff;font-size:17px;padding:12px;margin-top:14px}
+button.go:hover{background:var(--blue2)}
+button:disabled{opacity:.55;cursor:wait}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar input{flex:1;min-width:150px;width:auto}
+.bar span{color:var(--mut);font-size:14px;margin-left:auto}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.card{background:#f3faff;border:2px solid var(--bg2);border-radius:12px;padding:6px;text-align:center;font-size:13px}
+.card canvas{width:100%;height:auto;display:block;background:#fff;border-radius:6px;cursor:zoom-in;aspect-ratio:3/5}
+.card label{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:5px;cursor:pointer}
+.card.off{opacity:.45;border-style:dashed}
+#prog{height:8px;border-radius:6px;background:var(--bg2);margin-top:12px;overflow:hidden;display:none}
+#prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .15s}
+#msg{font-size:14px;margin-top:8px;color:var(--mut)}
+#msg a{color:var(--blue2);font-weight:600}
+details{margin-top:14px;font-size:13px;color:var(--mut)}
+summary{cursor:pointer;color:var(--blue2)}
+#m{display:none;margin-bottom:16px}#m.on{display:block}
+#m .in{display:flex;flex-direction:column;align-items:center;gap:8px}
+#m canvas{max-width:100%;width:auto;height:auto;border:1px solid var(--line);image-rendering:auto;background:#fff}
+#mcw{max-width:100%;overflow:auto;text-align:center}
+#m.z canvas{max-width:none;image-rendering:pixelated}
+#m .nav,.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:14px}
+.tabs button.on{background:var(--blue);color:#fff}
+.h{display:block;color:var(--mut);font-size:12px;margin:2px 0 6px;line-height:1.4}
+.tr{display:grid;grid-template-columns:54px 1fr 64px 34px;gap:5px;margin:6px 0}
+.tr input,.tr select{padding:6px;font-size:13px}.tr button{padding:4px}
+.tb{position:absolute;top:4px;right:4px;padding:2px 6px;font-size:13px;border-radius:8px}.card{position:relative}
+textarea{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fbfeff;color:var(--ink);resize:vertical;min-height:90px}
+.pager{display:none;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0;font-size:14px;color:var(--mut)}.pager.on{display:flex}
+footer{text-align:center;padding:18px;color:var(--mut);font-size:14px}
+</style>
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf.worker.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>🍀 Clover PDF Converter</h1>
+  <p>CPDF Tools for Clover Reader</p><p style="font-size:13px;opacity:.85">แปลง PDF เป็นไฟล์ .cpdf ครอปขอบ ทำสารบัญ ใส่ปก และดูตัวอย่างก่อนแปลง</p>
+</header>
+<main>
+  <label id="drop"><input type="file" id="file" accept="application/pdf" hidden>
+    <b>เลือกไฟล์ PDF หรือลากมาวางตรงนี้</b>
+    <small>ทำงานในเบราว์เซอร์ของคุณทั้งหมด ไฟล์ไม่ถูกอัปโหลดไปไหน</small></label>
+
+  <div id="work" hidden>
+    <aside class="box">
+      <h2>ข้อมูลหนังสือ</h2>
+      <label class="f">ชื่อหนังสือ<input type="text" id="mTitle" class="meta" maxlength="200"></label>
+      <label class="f">ชื่อผู้แต่ง<input type="text" id="mAuthor" class="meta" maxlength="120"></label>
+      <label class="f">ผู้แปล<input type="text" id="mTrans" class="meta" maxlength="120"></label>
+      <label class="f">รายละเอียด / เรื่องย่อ<textarea id="mDesc" maxlength="3000" rows="5"></textarea></label>
+      <small class="h">ดึงชื่อเรื่องและผู้แต่งจาก PDF ให้อัตโนมัติ แก้ไขได้ และจะถูกบันทึกลงในไฟล์ .cpdf</small>
+      <h2>ภาพและความคมชัด</h2>
+      <label class="f">รูปแบบไฟล์
+        <select id="mode"><option value="full">คมชัดสูง (แนะนำ) · เหมาะกับ 1 บิต</option><option value="split">แบ่งเป็นท่อน · 1 หน้าแตกเป็นหลายภาพ</option><option value="std">มาตรฐาน · ไฟล์เล็ก</option></select>
+        <small class="h" id="modeh"></small></label>
+      <label class="f">ระดับสี
+        <select id="bpp"><option value="1">1 บิต (ขาวดำ) · คมที่สุด</option><option value="2">2 บิต (เทา 4 ระดับ) · นุ่ม เหมาะกับรูปภาพ</option></select>
+        <small class="h">ขาวดำเหมาะกับหน้าที่เป็นตัวหนังสือ ส่วนเทา 4 ระดับเหมาะกับหน้าที่มีรูปหรือภาพแรเงา ไฟล์จะใหญ่กว่า</small></label>
+      <label class="f">การกระจายจุด (dither)
+        <select id="dith"><option value="none">ไม่ใช้ (ตัวหนังสือคมที่สุด)</option><option value="atk">Atkinson (รูปภาพสะอาด)</option><option value="fs">Floyd-Steinberg (รูปภาพละเอียด)</option></select>
+        <small class="h">ใช้จุดเล็ก ๆ จำลองเฉดสี เหมาะกับหน้ารูปภาพ ถ้าเป็นตัวหนังสือล้วนเลือก "ไม่ใช้"</small></label>
+      <div id="sImg"></div><small class="h">คอนทราสต์ = ความต่างขาว-ดำ · ความคมชัด = เน้นขอบตัวอักษร · เส้นเข้มขึ้น = ช่วยให้สระและวรรณยุกต์บางไม่หาย · ท่อนซ้อนกัน = ส่วนที่ซ้ำกันระหว่างท่อน (ใช้กับโหมดแบ่งเป็นท่อน)</small>
+      <h2>ครอปขอบ</h2>
+      <label class="c"><input type="checkbox" id="auto" checked> ตัดขอบขาวอัตโนมัติทุกหน้า</label><small class="h">ตัดขอบว่างรอบหน้าออก ตัวอักษรจะใหญ่ขึ้นและอ่านง่ายขึ้น</small>
+      <label class="c"><input type="checkbox" id="uni"> ใช้กรอบเดียวกันทุกหน้า (ตัวอักษรขนาดเท่ากัน)</label><small class="h">ทุกหน้าตัดขอบเท่ากัน ขนาดตัวอักษรเสมอกันทั้งเล่ม</small>
+      <label class="c"><input type="checkbox" id="rot" checked> หมุนหน้าแนวนอนให้เต็มจอ</label><small class="h">หน้า PDF ที่เป็นแนวนอนจะถูกหมุนให้ใหญ่ขึ้น</small>
+      <div id="sCrop"></div>
+      <h2>สารบัญ</h2>
+      <small class="h">กดไอคอน 📑 บนหน้าที่ต้องการในรายการด้านล่าง แล้วพิมพ์ชื่อสารบัญ หรือกดนำเข้าจากบุ๊กมาร์กใน PDF แล้วแก้ชื่อได้ ตัวเลขช่องแรกคือเลขหน้า ช่องท้ายคือระดับการเยื้อง</small>
+      <div class="bar"><button id="tocImp">นำเข้าจาก PDF</button><button id="tocAdd">+ เพิ่ม</button><button id="tocClr">ล้าง</button></div>
+      <div id="tocList"></div>
+      <h2>ปก</h2>
+      <label class="f"><select id="cov"><option value="first">ปกจากหน้าแรกของ PDF (ปรับให้สวย)</option><option value="custom">ใช้รูปที่เลือกเอง</option><option value="none">ไม่ทำปก</option></select></label>
+      <input type="file" id="covf" accept="image/*" hidden><div id="covBox" hidden><button id="covBtn">เลือกรูปปก</button> <img id="covImg" alt="" style="height:70px;vertical-align:middle;border-radius:6px"></div>
+      <small class="h">รูปปกที่เลือกจะถูกใส่เป็นหน้าแรกของไฟล์ และเก็บขนาดจริงของรูปไว้ในไฟล์ด้วย (ไม่เติมขอบ ไม่ครอป · เครื่องอ่านต้องรองรับ)</small>
+      <button class="go" id="go">แปลงเป็น .cpdf</button>
+      <div id="prog"><i></i></div>
+      <div id="msg"></div>
+    </aside>
+
+    <section class="box" id="m"><div class="in"><b>ตัวอย่างบนจอเครื่องอ่าน</b><div class="tabs" id="tabs"></div><label class="c"><input type="checkbox" id="z1"> ดูเต็มขนาดจริง (เลื่อนดูได้ ตรงกับที่เห็นบนจอเครื่องอ่าน)</label><div id="mcw"><canvas id="mc"></canvas></div>
+        <div class="nav"><button id="mp">◀ ก่อนหน้า</button><span id="mi"></span><button id="mn">ถัดไป ▶</button><button id="mx">ปิด</button></div>
+        <small class="h">ตัวอย่างเปลี่ยนตามการตั้งค่าทันที กดรูปหน้าในรายการเพื่อเปิดดู · ตอนย่อภาพให้พอดีหน้าจอ ตัวอักษรจะดูหยาบกว่าบนเครื่องจริง ให้ติ๊ก "ดูเต็มขนาดจริง" เพื่อเทียบ</small></div></section>
+    <section class="box">
+      <div class="bar">
+        <button id="all">เลือกทั้งหมด</button><button id="none">ไม่เลือก</button>
+        <input type="text" id="rng" placeholder="เช่น 1-5, 8, 12-">
+        <button id="apply">ใช้ช่วงนี้</button>
+        <span id="cnt"></span>
+      </div>
+      <div class="pager" id="pgT"></div><div id="grid"></div><div class="pager" id="pgB"></div>
+    </section>
+  </div>
+</main>
+<footer>Made with 🩷 by Mimee</footer>
+
+<script>
+let W=800,H=1333;const TW=160,TH=267;
+function dims(){const m=$('mode').value;[W,H]=m==='split'?[800,480]:m==='std'?[480,800]:[800,1333]}
+pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
+const $=id=>document.getElementById(id);
+let pdf=null,N=0,name='',gen=0,cur=0;
+const cache=new Map();
+
+/* sliders */
+const SL=[['sImg','con','คอนทราสต์',80,220,120,1,'%'],['sImg','shp','ความคมชัดตัวอักษร',0,100,40,1,''],['sImg','thk','ทำให้เส้นเข้มขึ้น',0,100,0,1,''],['sImg','ov','ท่อนซ้อนกัน',0,120,32,4,'px'],
+['sCrop','pad','เว้นขอบหลังตัดอัตโนมัติ',0,6,1.5,.5,'%'],['sCrop','mt','ตัดขอบบนเพิ่ม',0,40,0,1,'%'],['sCrop','mb','ตัดขอบล่างเพิ่ม',0,40,0,1,'%'],
+['sCrop','ml','ตัดขอบซ้ายเพิ่ม',0,40,0,1,'%'],['sCrop','mr','ตัดขอบขวาเพิ่ม',0,40,0,1,'%']];
+for(const [box,id,t,mi,ma,v,st,u] of SL){
+  $(box).insertAdjacentHTML('beforeend',`<label class="r"><span>${t}</span><output id="o_${id}">${v}${u}</output><input type="range" id="${id}" min="${mi}" max="${ma}" value="${v}" step="${st}"></label>`);
+}
+function S(){dims();const g=i=>+$(i).value;return{thk:g('thk'),bpp:g('bpp'),dith:$('dith').value,con:g('con')/100,shp:g('shp')/100,auto:$('auto').checked,uni:$('uni').checked,rot:$('rot').checked&&$('mode').value!=='split',mode:$('mode').value,ov:g('ov'),pad:g('pad'),mt:g('mt'),mb:g('mb'),ml:g('ml'),mr:g('mr')}}
+let tm;
+function changed(e){
+  if(e&&e.target.type==='range'){const sl=SL.find(a=>a[1]===e.target.id);$('o_'+e.target.id).textContent=e.target.value+sl[7]}
+  clearTimeout(tm);tm=setTimeout(refresh,250);
+}
+document.querySelectorAll('aside select,aside input:not(.meta)').forEach(el=>el.addEventListener('input',changed));
+
+/* load */
+const drop=$('drop');
+$('file').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0]));
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('on')});
+drop.addEventListener('dragleave',()=>drop.classList.remove('on'));
+drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('on');const f=e.dataTransfer.files[0];f&&load(f)});
+async function load(f){
+  try{
+    $('msg').textContent='';gen++;cache.clear();uk='';
+    const data=new Uint8Array(await f.arrayBuffer());
+    pdf=await pdfjsLib.getDocument({data,cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',cMapPacked:true,standardFontDataUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/'}).promise;
+    N=pdf.numPages;name=f.name.replace(/\.pdf$/i,'');
+    try{const mi=(await pdf.getMetadata()).info||{};$('mTitle').value=(mi.Title||'').trim()||name;$('mAuthor').value=(mi.Author||'').trim();$('mDesc').value=(mi.Subject||'').trim()}catch(e){$('mTitle').value=name;$('mAuthor').value='';$('mDesc').value=''}
+    $('mTrans').value='';
+    $('work').hidden=false;drop.querySelector('b').textContent=f.name+' ('+N+' หน้า)';
+    mkCards();
+    toc=[];renderToc();outline().then(o=>{if(o.length){toc=o.map(x=>({pg:x.pg,t:x.t,l:Math.min(x.l,2)}));renderToc()}});
+  }catch(err){alert('เปิดไฟล์ PDF ไม่ได้: '+err.message)}
+}
+
+/* cards + lazy preview */
+const vis=new Set();
+const io=new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting){vis.add(c);if(c.g!==gen)enq(c)}else vis.delete(c)}},{rootMargin:'300px'});
+const PS=100;let pg=0,selA=new Uint8Array(1);
+const pages=()=>Math.max(1,Math.ceil(N/PS));
+function mkCards(){selA=new Uint8Array(N+1).fill(1);pg=0;showPage()}
+function showPage(scroll){
+  gen++;io.disconnect();vis.clear();const g=$('grid');g.innerHTML='';
+  const a=pg*PS+1,b=Math.min(N,a+PS-1);
+  for(let n=a;n<=b;n++){
+    const c=document.createElement('div');c.className='card'+(selA[n]?'':' off');c.dataset.n=n;
+    c.innerHTML=`<button class="tb" title="ตั้งเป็นสารบัญ">📑</button><canvas width="${TW}" height="${TH}"></canvas><label><input type="checkbox"${selA[n]?' checked':''}> หน้า ${n}</label>`;
+    c.querySelector('canvas').onclick=()=>openM(n);c.querySelector('.tb').onclick=()=>addToc(n);
+    c.querySelector('input').onchange=e=>{selA[n]=e.target.checked?1:0;c.classList.toggle('off',!e.target.checked);count();if($('uni').checked&&$('auto').checked)refresh()};
+    g.appendChild(c);io.observe(c);
+  }
+  for(const id of['pgT','pgB']){const p=$(id);p.classList.toggle('on',N>PS);
+    p.innerHTML='<button>◀ ก่อนหน้า</button><span>แสดงหน้า '+a+'–'+b+' จาก '+N+' (ชุดที่ '+(pg+1)+'/'+pages()+')</span><button>ถัดไป ▶</button>';
+    const[pv,,nx]=p.children;pv.disabled=pg<=0;nx.disabled=pg>=pages()-1;pv.onclick=()=>goPage(pg-1);nx.onclick=()=>goPage(pg+1)}
+  count();if(scroll)$('pgT').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function goPage(p){pg=Math.max(0,Math.min(pages()-1,p));showPage(true)}
+const cards=()=>[...document.querySelectorAll('.card')];
+const selection=()=>{const o=[];for(let n=1;n<=N;n++)if(selA[n])o.push(n);return o};
+function count(){let k=0;for(let n=1;n<=N;n++)k+=selA[n];$('cnt').textContent='เลือก '+k+' จาก '+N+' หน้า'}
+function setSel(f){for(let n=1;n<=N;n++)selA[n]=f(n)?1:0;cards().forEach(c=>{const on=!!selA[+c.dataset.n];c.querySelector('input').checked=on;c.classList.toggle('off',!on)});count();refresh()}
+$('all').onclick=()=>setSel(()=>true);
+$('none').onclick=()=>setSel(()=>false);
+$('apply').onclick=()=>{
+  const set=new Set();
+  for(const t of $('rng').value.split(',')){const m=t.trim().match(/^(\d+)?\s*(-)?\s*(\d+)?$/);if(!m||(!m[1]&&!m[3]))continue;
+    let a=m[1]?+m[1]:1,b=m[2]?(m[3]?+m[3]:N):a;for(let i=a;i<=b;i++)set.add(i)}
+  setSel(n=>set.has(n));
+};
+let chain=Promise.resolve();
+function enq(c){c.g=gen;const g=gen;chain=chain.then(()=>drawCard(c,g)).catch(e=>console.error(e))}
+async function drawCard(c,g){
+  if(g!==gen)return;
+  const r=await build(+c.dataset.n,S(),TW,TH);
+  if(g!==gen)return;
+  paint(c.querySelector('canvas'),r.lv,TW,TH,S().bpp);
+}
+function refresh(){gen++;uk='';vis.forEach(c=>enq(c));if($('m').classList.contains('on'))showM()}
+
+/* geometry + auto crop */
+function geo(p,rot){
+  const v0=p.getViewport({scale:1});
+  const r=(rot&&v0.width>v0.height)?(p.rotate+90)%360:p.rotate;
+  const v=p.getViewport({scale:1,rotation:r});
+  return{r,pw:v.width,ph:v.height};
+}
+async function getLum(n,rot){
+  const k=n+'|'+rot;if(cache.has(k))return cache.get(k);
+  const p=await pdf.getPage(n),g=geo(p,rot),sc=200/g.pw,v=p.getViewport({scale:sc,rotation:g.r});
+  const c=document.createElement('canvas');c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);
+  const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  await p.render({canvasContext:x,viewport:v}).promise;
+  const d=x.getImageData(0,0,c.width,c.height).data,lum=new Uint8Array(c.width*c.height);
+  for(let i=0;i<lum.length;i++)lum[i]=.299*d[4*i]+.587*d[4*i+1]+.114*d[4*i+2];
+  const o={w:c.width,h:c.height,lum};cache.set(k,o);return o;
+}
+function bbox(L,a){
+  const{w,h,lum}=L,xs=Math.floor(a.x0*w),xe=Math.min(w,Math.ceil(a.x1*w)),ys=Math.floor(a.y0*h),ye=Math.min(h,Math.ceil(a.y1*h));
+  const rc=new Uint16Array(h),cc=new Uint16Array(w);
+  for(let y=ys;y<ye;y++)for(let x=xs;x<xe;x++)if(lum[y*w+x]<215){rc[y]++;cc[x]++}
+  let t=-1,b=-1,l=-1,r=-1;
+  for(let y=ys;y<ye;y++)if(rc[y]>=2){if(t<0)t=y;b=y}
+  for(let x=xs;x<xe;x++)if(cc[x]>=2){if(l<0)l=x;r=x}
+  if(t<0||l<0)return null;
+  return{x0:l/w,x1:(r+1)/w,y0:t/h,y1:(b+1)/h};
+}
+async function rect1(n,s){
+  let a={x0:s.ml/100,y0:s.mt/100,x1:1-s.mr/100,y1:1-s.mb/100};
+  if(a.x1-a.x0<.1||a.y1-a.y0<.1)a={x0:0,y0:0,x1:1,y1:1};
+  if(!s.auto)return a;
+  const b=bbox(await getLum(n,s.rot),a);if(!b)return a;
+  const d=s.pad/100;
+  return{x0:Math.max(a.x0,b.x0-d),x1:Math.min(a.x1,b.x1+d),y0:Math.max(a.y0,b.y0-d),y1:Math.min(a.y1,b.y1+d)};
+}
+let uk='',uv=null;
+async function getRect(n,s){
+  const sel=selection();
+  if(!(s.uni&&s.auto&&sel.length))return rect1(n,s);
+  const k=JSON.stringify([s,sel]);if(uk===k)return uv;
+  let u=null;
+  for(const q of sel){const r=await rect1(q,s);u=u?{x0:Math.min(u.x0,r.x0),x1:Math.max(u.x1,r.x1),y0:Math.min(u.y0,r.y0),y1:Math.max(u.y1,r.y1)}:r}
+  uk=k;uv=u;return u;
+}
+
+/* render + image processing */
+async function build(n,s,w,h){
+  const p=await pdf.getPage(n),g=geo(p,s.rot),R=await getRect(n,s);
+  const cw=(R.x1-R.x0)*g.pw,ch=(R.y1-R.y0)*g.ph,sc=Math.min(w/cw,h/ch);
+  const rw=Math.max(1,Math.min(w,Math.round(cw*sc))),rh=Math.max(1,Math.min(h,Math.round(ch*sc)));
+  const v=p.getViewport({scale:sc,rotation:g.r,offsetX:-R.x0*g.pw*sc,offsetY:-R.y0*g.ph*sc});
+  const c=document.createElement('canvas');c.width=rw;c.height=rh;
+  const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,rw,rh);
+  await p.render({canvasContext:cx,viewport:v}).promise;
+  const fc=document.createElement('canvas');fc.width=w;fc.height=h;
+  const fx=fc.getContext('2d',{willReadFrequently:true});fx.fillStyle='#fff';fx.fillRect(0,0,w,h);
+  fx.drawImage(c,Math.floor((w-rw)/2),Math.floor((h-rh)/2));
+  return{lv:proc(fx,w,h,s)};
+}
+function proc(fx,w,h,s){
+  const d=fx.getImageData(0,0,w,h).data,len=w*h;let f=new Float32Array(len);
+  for(let i=0;i<len;i++)f[i]=.299*d[4*i]+.587*d[4*i+1]+.114*d[4*i+2];
+  if(s.shp>0){
+    const o=new Float32Array(f),a=s.shp*1.5;
+    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,bl=(f[i-1]+f[i+1]+f[i-w]+f[i+w]+4*f[i])/8;o[i]=f[i]+a*(f[i]-bl)}
+    f=o;
+  }
+  for(let i=0;i<len;i++){const v2=(f[i]-128)*s.con+128-s.thk;f[i]=v2<0?0:v2>255?255:v2}
+  return quant(f,w,h,s);
+}
+function quant(f,w,h,s){
+  const L=s.bpp===1?2:4,st=255/(L-1),mx=L-1,lv=new Uint8Array(w*h),m=s.dith;
+  if(m==='none'){for(let i=0;i<f.length;i++){const q=Math.round(f[i]/st);lv[i]=q<0?0:q>mx?mx:q}return lv}
+  const ad=(x,y,v)=>{if(x>=0&&x<w&&y<h)f[y*w+x]+=v};
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const i=y*w+x,o=f[i];let q=Math.round(o/st);q=q<0?0:q>mx?mx:q;lv[i]=q;const e=o-q*st;
+    if(m==='atk'){const k=e/8;ad(x+1,y,k);ad(x+2,y,k);ad(x-1,y+1,k);ad(x,y+1,k);ad(x+1,y+1,k);ad(x,y+2,k)}
+    else{ad(x+1,y,e*7/16);ad(x-1,y+1,e*3/16);ad(x,y+1,e*5/16);ad(x+1,y+1,e/16)}
+  }
+  return lv;
+}
+function paint(cv,lv,w,h,bpp){
+  cv.width=w;cv.height=h;const x=cv.getContext('2d'),im=x.createImageData(w,h),st=255/(bpp===1?1:3);
+  for(let i=0;i<lv.length;i++){const v=lv[i]*st;im.data[4*i]=v;im.data[4*i+1]=v;im.data[4*i+2]=v;im.data[4*i+3]=255}
+  x.putImageData(im,0,0);
+}
+
+/* packing, RLE, CRC */
+function pack(lv,bpp){
+  const per=8/bpp,out=new Uint8Array(lv.length/per);
+  for(let i=0;i<lv.length;i++)out[(i/per)|0]|=lv[i]<<(8-bpp*((i%per)+1));
+  return out;
+}
+function rle(src){
+  const n=src.length,out=[];let i=0;
+  const run3=j=>j+2<n&&src[j]===src[j+1]&&src[j]===src[j+2];
+  while(i<n){
+    if(run3(i)){let r=1;while(r<129&&i+r<n&&src[i+r]===src[i])r++;out.push(128+r-2,src[i]);i+=r}
+    else{const st=i;while(i<n&&i-st<128&&!run3(i))i++;out.push(i-st-1);for(let j=st;j<i;j++)out.push(src[j])}
+  }
+  return Uint8Array.from(out);
+}
+const CT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+
+/* slices + on-screen preview */
+async function slices(n,s){
+  const LW=800,LH=480,p=await pdf.getPage(n),g=geo(p,false),R=await getRect(n,s);
+  const cw=(R.x1-R.x0)*g.pw,ch=(R.y1-R.y0)*g.ph;let sc=LW/cw,th=Math.max(1,Math.round(ch*sc));
+  if(th>LH&&th<=LH*1.08){sc=LH/ch;th=LH}
+  const rw=Math.max(1,Math.min(LW,Math.round(cw*sc)));
+  const v=p.getViewport({scale:sc,rotation:g.r,offsetX:-R.x0*g.pw*sc,offsetY:-R.y0*g.ph*sc});
+  const c=document.createElement('canvas');c.width=rw;c.height=th;const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,rw,th);
+  await p.render({canvasContext:cx,viewport:v}).promise;
+  const ov=Math.min(s.ov,LH-40),ns=th<=LH?1:Math.ceil((th-ov)/(LH-ov)),out=[];
+  for(let k=0;k<ns;k++){
+    const ys=ns>1?Math.round(k*(th-LH)/(ns-1)):0;
+    const fc=document.createElement('canvas');fc.width=LW;fc.height=LH;const fx=fc.getContext('2d',{willReadFrequently:true});fx.fillStyle='#fff';fx.fillRect(0,0,LW,LH);
+    fx.drawImage(c,Math.floor((LW-rw)/2),th<=LH?Math.floor((LH-th)/2):-ys);out.push(proc(fx,LW,LH,s));
+  }
+  return out;
+}
+const MH={full:'หน้าคมชัดที่สุดเมื่ออ่านแนวนอน และยังดูภาพรวมแนวตั้งได้ เหมาะกับขาวดำ 1 บิต',split:'แบ่งแต่ละหน้า PDF เป็นภาพแนวนอนหลายท่อน เปิดแล้วอ่านแนวนอนได้ทันที ใช้กดถัดไปเพื่ออ่านต่อ',std:'ไฟล์เล็กที่สุด เหมาะกับเทา 4 ระดับหรือหน้าที่มีรูปมาก แนวนอนจะคมน้อยกว่าแบบคมชัดสูง'};
+$('mode').addEventListener('input',()=>{$('modeh').textContent=MH[$('mode').value]});$('modeh').textContent=MH.full;
+function disp(lv,w,h,bpp){const o=new Uint8Array(lv.length);for(let i=0;i<o.length;i++)o[i]=bpp===1?(lv[i]?3:0):lv[i];return{lv:o,w,h}}
+function box(src,w,h,dw,dh){   // เฉลี่ยพื้นที่ (ink 0..3) w*h -> dw*dh
+  const tmp=new Float32Array(dw*h);
+  for(let y=0;y<h;y++)for(let dx=0;dx<dw;dx++){const a=dx*w/dw,b=(dx+1)*w/dw;let sm=0;for(let c=Math.floor(a);c<Math.min(w,Math.ceil(b));c++)sm+=src[y*w+c]*(Math.min(b,c+1)-Math.max(a,c));tmp[y*dw+dx]=sm/(b-a)}
+  const o=new Float32Array(dw*dh);
+  for(let dy=0;dy<dh;dy++){const a=dy*h/dh,b=(dy+1)*h/dh;for(let dx=0;dx<dw;dx++){let sm=0;for(let r=Math.floor(a);r<Math.min(h,Math.ceil(b));r++)sm+=tmp[r*dw+dx]*(Math.min(b,r+1)-Math.max(a,r));o[dy*dw+dx]=sm/(b-a)}}
+  return o;
+}
+function shade(ink,bpp){const q=Math.min(3,Math.floor(ink+.6));return bpp===1?(q>=2?0:3):3-q}
+function simPortrait(lv,w,h,bpp){
+  const mx=bpp===1?1:3,ink=new Float32Array(w*h),o=new Uint8Array(480*800).fill(3);
+  for(let i=0;i<ink.length;i++)ink[i]=3-lv[i]*3/mx;
+  if(w<=480&&h<=800){const ox=(480-w)>>1,oy=(800-h)>>1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)o[(oy+y)*480+ox+x]=bpp===1?(lv[y*w+x]?3:0):lv[y*w+x]}
+  else{let dw,dh;if(w*800>=h*480){dw=480;dh=Math.round(h*480/w)}else{dh=800;dw=Math.round(w*800/h)}
+    const f=box(ink,w,h,dw,dh),ox=(480-dw)>>1,oy=(800-dh)>>1;for(let y=0;y<dh;y++)for(let x=0;x<dw;x++)o[(oy+y)*480+ox+x]=shade(f[y*dw+x],bpp)}
+  return{lv:o,w:480,h:800};
+}
+function simLand(lv,w,h,bpp,k){
+  const hs=Math.floor(h*800/w),n=Math.max(1,Math.ceil(hs/480)),ys=n>1?Math.floor(k*(hs-480)/(n-1)):0,o=new Uint8Array(800*480).fill(3);
+  if(w===800){for(let y=0;y<480&&ys+y<h;y++)for(let x=0;x<800;x++){const v=lv[(ys+y)*w+x];o[y*800+x]=bpp===1?(v?3:0):v}}
+  else{const c=document.createElement('canvas'),cx=c.getContext('2d',{willReadFrequently:true});paint(c,lv,w,h,bpp);
+    const d=document.createElement('canvas');d.width=800;d.height=hs;const dx=d.getContext('2d',{willReadFrequently:true});dx.imageSmoothingEnabled=true;dx.drawImage(c,0,0,800,hs);
+    const px=dx.getImageData(0,0,800,hs).data;for(let y=0;y<480&&ys+y<hs;y++)for(let x=0;x<800;x++){const q=Math.round((255-px[4*((ys+y)*800+x)])/255*3);o[y*800+x]=bpp===1?(q>=2?0:3):3-q}}
+  return{lv:o,w:800,h:480};
+}
+async function views(n,s){
+  if(s.mode==='split'){const a=await slices(n,s);return a.map((l,i)=>({l:'ท่อน '+(i+1),t:'ท่อน '+(i+1)+'/'+a.length+' (อ่านแนวนอน)',...disp(l,800,480,s.bpp)}))}
+  const r=(await build(n,s,W,H)).lv,hs=Math.floor(H*800/W),np=Math.max(1,Math.ceil(hs/480));
+  const out=[{l:'ตั้ง',t:'โหมดตั้ง · ดูภาพรวมทั้งหน้า',...simPortrait(r,W,H,s.bpp)}];
+  for(let k=0;k<np;k++)out.push({l:'นอน '+(k+1),t:'โหมดนอน · ท่อน '+(k+1)+'/'+np,...simLand(r,W,H,s.bpp,k)});
+  return out;
+}
+let curK=0,curLen=1;
+async function showM(){
+  const s=S(),n=cur;$('mi').textContent='กำลังสร้างตัวอย่าง...';
+  const vs=await views(n,s);if(n!==cur)return;
+  curLen=vs.length;curK=Math.max(0,Math.min(curK,curLen-1));const v=vs[curK];
+  paint($('mc'),v.lv,v.w,v.h,2);$('mi').textContent='หน้า '+n+' · '+v.t;
+  $('tabs').innerHTML='';vs.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.l;if(i===curK)b.className='on';b.onclick=()=>{curK=i;showM()};$('tabs').appendChild(b)});
+}
+function openM(n){cur=n;curK=S().mode==='split'?0:1;$('m').classList.add('on');showM();$('m').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function stepM(d){
+  if(d>0&&curK+1<curLen){curK++;showM();return}if(d<0&&curK>0){curK--;showM();return}
+  const sel=selection(),all=sel.length?sel:Array.from({length:N},(_,i)=>i+1);
+  if(d<0){const i=all.filter(x=>x<cur).pop();if(i==null)return;cur=i;curK=1e9}else{const i=all.findIndex(x=>x>cur);if(i<0)return;cur=all[i];curK=0}
+  showM();
+}
+$('mx').onclick=()=>$('m').classList.remove('on');
+$('z1').onchange=()=>$('m').classList.toggle('z',$('z1').checked);
+$('mp').onclick=()=>stepM(-1);$('mn').onclick=()=>stepM(1);
+document.addEventListener('keydown',e=>{if(!$('m').classList.contains('on')||/INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft')stepM(-1);if(e.key==='ArrowRight')stepM(1)});
+
+/* toc + cover */
+let toc=[],covImg=null;
+function renderToc(){
+  const b=$('tocList');b.innerHTML='';toc.sort((a,c)=>a.pg-c.pg);
+  toc.forEach((e,i)=>{const r=document.createElement('div');r.className='tr';
+    r.innerHTML='<input type="number" min="1" max="'+N+'"><input type="text" placeholder="ชื่อสารบัญ" maxlength="60"><select><option value="0">ปกติ</option><option value="1">ย่อย</option><option value="2">ย่อย 2</option></select><button>✕</button>';
+    const[pg,tt,lv,del]=r.children;pg.value=e.pg;tt.value=e.t;lv.value=e.l;
+    pg.onchange=()=>{e.pg=Math.max(1,Math.min(N,+pg.value||1))};tt.oninput=()=>{e.t=tt.value};lv.onchange=()=>{e.l=+lv.value};del.onclick=()=>{toc.splice(i,1);renderToc()};b.appendChild(r)});
+  if(!toc.length)b.innerHTML='<small class="h">ยังไม่มีสารบัญ</small>';
+}
+function addToc(pg){const e={pg:pg||selection()[0]||1,t:'',l:0};e.t='หน้า '+e.pg;toc.push(e);renderToc();const r=$('tocList').children[toc.indexOf(e)];if(r){r.children[1].focus();r.children[1].select()}}
+$('tocAdd').onclick=()=>addToc();
+$('tocClr').onclick=()=>{toc=[];renderToc()};
+$('tocImp').onclick=async()=>{const o=await outline();if(!o.length){alert('PDF นี้ไม่มีบุ๊กมาร์ก พิมพ์สารบัญเองได้ด้วยปุ่ม + เพิ่ม หรือไอคอน 📑 บนหน้า');return}toc=o.map(x=>({pg:x.pg,t:x.t,l:Math.min(x.l,2)}));renderToc()};
+renderToc();
+$('cov').addEventListener('input',()=>{$('covBox').hidden=$('cov').value!=='custom'});
+$('covBtn').onclick=()=>$('covf').click();
+$('covf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{covImg=im;$('covImg').src=u};im.src=u});
+function coverSet(s){   // ตั้งค่าเฉพาะปก: ไม่ตัดขอบ, กระจายจุดแบบภาพ (ไม่ threshold แบบตัวหนังสือ), เพิ่มคอนทราสต์เล็กน้อย
+  return{...s,dith:s.bpp===1?'atk':'fs',thk:0,shp:.25,con:1.1,auto:false,uni:false,ml:0,mr:0,mt:0,mb:0};
+}
+async function coverFirst(s){return(await build(1,coverSet(s),W,H)).lv}
+function coverLv(s){
+  const fc=document.createElement('canvas');fc.width=W;fc.height=H;const fx=fc.getContext('2d',{willReadFrequently:true});fx.fillStyle='#fff';fx.fillRect(0,0,W,H);
+  const k=Math.min(W/covImg.width,H/covImg.height),w=covImg.width*k,h=covImg.height*k;fx.imageSmoothingQuality='high';fx.drawImage(covImg,(W-w)/2,(H-h)/2,w,h);
+  return proc(fx,W,H,coverSet(s));
+}
+/* ปกขนาดจริง: ย่อ/ขยายให้พอดีในจอโดยคงสัดส่วนรูป ไม่เติมขอบ ไม่ครอป (กว้างปัดเป็นเลขคูณ 8 เพื่อให้ pack ได้) */
+function coverTrue(s){
+  const k=Math.min(W/covImg.width,H/covImg.height);
+  const w=Math.max(8,Math.min(W,Math.round(covImg.width*k/8)*8)),h=Math.max(1,Math.min(H,Math.round(covImg.height*k)));
+  const fc=document.createElement('canvas');fc.width=w;fc.height=h;const fx=fc.getContext('2d',{willReadFrequently:true});
+  fx.fillStyle='#fff';fx.fillRect(0,0,w,h);fx.imageSmoothingQuality='high';fx.drawImage(covImg,0,0,w,h);
+  return{lv:proc(fx,w,h,coverSet(s)),w,h};
+}
+
+/* ไฟล์ .cpdf (เฉพาะ Clover Reader) */
+const KM=0x5a17c3e9,K=[0xA9B777AB, 0xB8345E81, 0xF5C4982F, 0x9618D781].map(x=>(x^KM)>>>0);
+const rotl=(x,k)=>((x<<k)|(x>>>(32-k)))>>>0;
+const mix=h=>{h>>>=0;h=(h^(h>>>16))>>>0;h=Math.imul(h,0x85EBCA6B)>>>0;h=(h^(h>>>13))>>>0;h=Math.imul(h,0xC2B2AE35)>>>0;return(h^(h>>>16))>>>0};
+function ksInit(nonce,id){let x=(K[0]^Math.imul(nonce,0x9E3779B1)^Math.imul(id,0x85EBCA6B)^0x5BD1E995)>>>0;const s=[];for(let i=0;i<4;i++){x=(x+0x9E3779B9)>>>0;s.push(mix((x^K[(i+1)&3])>>>0))}if(!(s[0]|s[1]|s[2]|s[3]))s[0]=1;return{s,w:0,n:0}}
+function ksByte(k){if(k.n===0){const s=k.s,r=Math.imul(rotl(Math.imul(s[1],5),7),9)>>>0,t=(s[1]<<9)>>>0;s[2]=(s[2]^s[0])>>>0;s[3]=(s[3]^s[1])>>>0;s[1]=(s[1]^s[2])>>>0;s[0]=(s[0]^s[3])>>>0;s[2]=(s[2]^t)>>>0;s[3]=rotl(s[3],11);k.w=r;k.n=4}const b=k.w&255;k.w>>>=8;k.n--;return b}
+function xorKs(b,id,nonce){const k=ksInit(nonce,id),o=new Uint8Array(b.length);for(let i=0;i<b.length;i++)o[i]=b[i]^ksByte(k);return o}
+function hdrCheck(hv){const u=o=>hv.getUint32(o,true);let c=mix((K[1]^u(8))>>>0);c=mix((c^hv.getUint16(12,true)^u(16))>>>0);c=mix((c^u(20))>>>0);return mix((c^u(24)^K[2])>>>0)}
+/* ข้อมูลหนังสือ: วางไว้ระหว่างข้อมูลหน้ากับตารางหน้า (ตัวอ่านเดิมข้ามไปเอง)
+   รูปแบบ: [id:u8 len:u16LE utf8]... [รวมความยาว:u32LE]['CMT1'] อยู่ก่อนตารางหน้าทันที
+   id 1=ชื่อหนังสือ 2=ผู้แต่ง 3=ผู้แปล 4=รายละเอียด */
+function metaBlock(m){
+  if(!m)return null;const enc=new TextEncoder(),ps=[];let n=0;
+  for(const[k,id]of[['t',1],['a',2],['r',3],['d',4]]){const b=enc.encode(m[k]||'');if(!b.length)continue;ps.push(Uint8Array.of(id,b.length&255,b.length>>8),b);n+=3+b.length}
+  if(!n)return null;
+  const t=new Uint8Array(8);new DataView(t.buffer).setUint32(0,n,true);t.set([67,77,84,49],4);ps.push(t);
+  const o=new Uint8Array(n+8);let q=0;for(const p of ps){o.set(p,q);q+=p.length}return o;
+}
+function meta(){const v=(id,m)=>$(id).value.replace(/\r\n?/g,'\n').trim().slice(0,m);return{t:v('mTitle',200),a:v('mAuthor',120),r:v('mTrans',120),d:v('mDesc',3000)}}
+/* บล็อกปกขนาดจริง (flags บิต 2 = มี): วางต่อจากข้อมูลหน้า ก่อนข้อมูลหนังสือ (ตัวอ่านเดิมข้ามไปเอง)
+   รูปแบบ: [w:u16 h:u16 bpp:u8 comp:u8(0=ดิบ,1=RLE) rawLen:u32 encLen:u32 crc32(enc):u32 (รวม 18 ไบต์)][ข้อมูลภาพ pack เหมือนหน้าปกติ ผ่าน RLE แล้ว XOR ด้วย id 0xFFFFFF02]
+   ตามด้วย [ความยาวบล็อกไม่รวมท้าย:u32LE]['CVR1'] ตัวอ่านใหม่อ่านย้อนจากท้าย: ถ้าเจอ CMT1 ข้ามข้อมูลหนังสือก่อน แล้วจึงเจอ CVR1
+   หน้า 0 ยังเป็นปกสำรองขนาดเต็มจอ (มีขอบขาว) สำหรับตัวอ่านที่ยังไม่รองรับ */
+function makeEnc(w,h,bpp,nonce){
+  const chunks=[],table=[];let pos=32,raw0=0,cov=null;
+  return{
+    setCover(o){cov=o},
+    add(lv){const raw=pack(lv,bpp);let st=rle(raw);if(st.length>=raw.length)st=raw;const en=xorKs(st,table.length,nonce);table.push([pos,en.length,raw.length,crc32(en)]);chunks.push(en);pos+=en.length;raw0+=raw.length},
+    count:()=>table.length,
+    finish(items,flags,meta){
+      if(cov){const raw=pack(cov.lv,bpp);let st=rle(raw),c=1;if(st.length>=raw.length){st=raw;c=0}
+        const en=xorKs(st,0xFFFFFF02,nonce),n=18+en.length,b=new Uint8Array(n+8),v=new DataView(b.buffer);
+        v.setUint16(0,cov.w,true);v.setUint16(2,cov.h,true);v.setUint8(4,bpp);v.setUint8(5,c);v.setUint32(6,raw.length,true);v.setUint32(10,en.length,true);v.setUint32(14,crc32(en),true);
+        b.set(en,18);v.setUint32(n,n,true);b.set([67,86,82,49],n+4);chunks.push(b);pos+=b.length;flags=(flags||0)|2}
+      const mb=metaBlock(meta);if(mb){chunks.push(mb);pos+=mb.length}
+      const tb=new Uint8Array(table.length*16),tv=new DataView(tb.buffer);table.forEach((t,i)=>t.forEach((v,j)=>tv.setUint32(i*16+j*4,v,true)));
+      const tbe=new Uint8Array(tb.length);table.forEach((_,i)=>tbe.set(xorKs(tb.subarray(i*16,i*16+16),0x80000000+i,nonce),i*16));
+      const tocOff=pos+tbe.length,enc=new TextEncoder();let tl=4;const its=items.map(o=>{const b=enc.encode(o.t);tl+=6+b.length;return[o,b]});
+      const tcb=new Uint8Array(tl),dv=new DataView(tcb.buffer);dv.setUint32(0,its.length,true);let q=4;
+      for(const[o,b]of its){dv.setUint16(q,o.l,true);dv.setUint16(q+2,Math.min(o.i,65535),true);dv.setUint16(q+4,b.length,true);tcb.set(b,q+6);q+=6+b.length}
+      const hd=new Uint8Array(32),hv=new DataView(hd.buffer);hd.set([77,67,88,49],0);hv.setUint32(4,nonce,true);hv.setUint16(8,w,true);hv.setUint16(10,h,true);hv.setUint8(12,bpp);hv.setUint8(14,flags||0);
+      hv.setUint32(16,table.length,true);hv.setUint32(20,pos,true);hv.setUint32(24,its.length?tocOff:0,true);hv.setUint32(28,hdrCheck(hv),true);
+      hd.set(xorKs(hd.subarray(8),0xFFFFFF00,nonce),8);
+      return{parts:[hd,...chunks,tbe,...(its.length?[xorKs(tcb,0xFFFFFF01,nonce)]:[])],raw:raw0};
+    }};
+}
+
+/* export */
+async function outline(){
+  const out=[];
+  try{
+    const o=await pdf.getOutline();if(!o)return out;
+    const walk=async(items,l)=>{for(const it of items){
+      let pg=-1;
+      try{let d=it.dest;if(typeof d==='string')d=await pdf.getDestination(d);
+        if(d&&d[0]!=null)pg=typeof d[0]==='object'?await pdf.getPageIndex(d[0]):d[0]}catch(e){}
+      if(pg>=0)out.push({l:Math.min(l,255),pg:pg+1,t:String(it.title||'').slice(0,60)});
+      if(it.items&&it.items.length)await walk(it.items,l+1);
+    }};
+    await walk(o,0);
+  }catch(e){}
+  return out;
+}
+$('go').onclick=async()=>{
+  const s=S(),sel=selection();if(!sel.length){$('msg').textContent='ยังไม่ได้เลือกหน้า';return}
+  const custom=$('cov').value==='custom';if(custom&&!covImg){$('msg').textContent='ยังไม่ได้เลือกรูปปก';return}
+  const btn=$('go'),bar=$('prog'),fill=bar.firstElementChild;btn.disabled=true;bar.style.display='block';$('msg').textContent='';
+  try{
+    const nonce=crypto.getRandomValues(new Uint32Array(1))[0],en=makeEnc(W,H,s.bpp,nonce),first=[];
+    const cm=$('cov').value;let hasCover=0;
+    if(cm==='custom'){en.add(coverLv(s));en.setCover(coverTrue(s));hasCover=1}else if(cm==='first'){en.add(await coverFirst(s));hasCover=1}
+    for(let i=0;i<sel.length;i++){
+      $('msg').textContent='กำลังแปลงหน้า '+sel[i]+' ('+(i+1)+'/'+sel.length+')';fill.style.width=(i/sel.length*100)+'%';
+      const a=s.mode==='split'?await slices(sel[i],s):[(await build(sel[i],s,W,H)).lv];
+      first.push(en.count());for(const lv of a)en.add(lv);
+      await new Promise(r=>setTimeout(r));
+    }
+    const items=toc.slice().sort((a,b)=>a.pg-b.pg).map(o=>{const k=sel.findIndex(p=>p>=o.pg);return k<0?null:{l:o.l,t:o.t||('หน้า '+o.pg),i:first[k]}}).filter(Boolean);
+    const r=en.finish(items,hasCover,meta()),blob=new Blob(r.parts,{type:'application/octet-stream'}),url=URL.createObjectURL(blob),fn=name+'.cpdf';
+    fill.style.width='100%';
+    $('msg').innerHTML='เสร็จแล้ว '+sel.length+' หน้า'+(s.mode==='split'?' ('+en.count()+' ท่อน)':'')+(items.length?' · สารบัญ '+items.length+' รายการ':' · ไม่มีสารบัญ')+' · ขนาด '+(blob.size/1048576).toFixed(2)+' MB<br><a href="'+url+'" download="'+fn+'">ดาวน์โหลด '+fn+'</a>';
+    const a=document.createElement('a');a.href=url;a.download=fn;a.click();
+  }catch(err){$('msg').textContent='แปลงไม่สำเร็จ: '+err.message}
+  btn.disabled=false;
+};
+</script>
+<style id="mimee-css">#mimee-foot{text-align:center;padding:22px 12px calc(26px + env(safe-area-inset-bottom,0px))}#mimee-foot span{display:inline-block;background:#fff0f7;color:#c21f77;border:1.5px solid #ffc4de;border-radius:999px;padding:6px 16px;font:600 14px/1.4 Prompt,"IBM Plex Sans Thai",system-ui,sans-serif}#mimee-home{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147482000;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #ffb3d6;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:22px;text-decoration:none}</style><a id="mimee-home" href="index.html" aria-label="กลับเมนู">🏠</a></body>
+</html>

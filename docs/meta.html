@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><script src="mimee-app.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clover Meta Editor · แก้ข้อมูลหนังสือ EPUB / CPDF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3f8;--bg2:#e6f4ff;--pink:#ff7eb3;--pink2:#d9488a;--pinks:#ffd9e8;--blue:#4db3ff;--blue2:#1479d4;--blues:#d3ebff;--ink:#27405e;--mut:#6f8aa6;--card:#fff;--line:#f9cfe0;--field:#fffafc;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--bg2:#101a27;--pink:#ff8fbf;--pink2:#ffa6cb;--pinks:#4d2a3d;--blue:#6cbcff;--blue2:#8fcdff;--blues:#223a55;--ink:#eaf4ff;--mut:#a9bfd6;--card:#1d2d40;--line:#3a4f68;--field:#172433;--on:#12202f}}
+:root[data-theme="dark"]{--bg:#14202e;--bg2:#101a27;--pink:#ff8fbf;--pink2:#ffa6cb;--pinks:#4d2a3d;--blue:#6cbcff;--blue2:#8fcdff;--blues:#223a55;--ink:#eaf4ff;--mut:#a9bfd6;--card:#1d2d40;--line:#3a4f68;--field:#172433;--on:#12202f}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;font-family:'Prompt',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--blues);padding:26px 20px 22px}
+header h1{margin:0;font:700 28px 'Mali','Prompt',sans-serif;color:var(--ink)}
+header p{margin:4px 0 0;color:var(--mut);font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:16px 14px 56px}
+#drop{display:block;text-align:center;border:2.5px dashed var(--pink);border-radius:22px;background:var(--card);padding:26px 16px;cursor:pointer;transition:.15s}
+#drop.on,#drop:hover,#drop:focus-within{background:var(--pinks);border-color:var(--blue)}
+#drop b{font:600 18px 'Mali','Prompt',sans-serif;color:var(--pink2)}
+#drop small{display:block;color:var(--mut);margin-top:4px}
+#work{display:grid;gap:16px;margin-top:16px}
+@media(min-width:880px){#work{grid-template-columns:1fr 340px;align-items:start}#pv{position:sticky;top:12px}}
+.box{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 6px 22px rgba(255,126,179,.18)}
+.box h2{margin:0 0 4px;font:600 17px 'Mali','Prompt',sans-serif}
+.file{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-size:14px;color:var(--mut)}
+.file b{color:var(--ink);overflow-wrap:anywhere}
+.tag{background:var(--blue);color:var(--on);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600}
+.tag.p{background:var(--pink)}
+label.f{display:block;margin:12px 0 0;font-size:14px;font-weight:500}
+input[type=text],textarea{display:block;width:100%;margin-top:4px;padding:9px 12px;border:2px solid var(--line);border-radius:14px;font:inherit;background:var(--field);color:var(--ink)}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blues)}
+textarea{resize:vertical;min-height:120px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+.h{display:block;color:var(--mut);font-size:12px;font-weight:400;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{padding:3px 11px;font-size:13px;background:var(--blues);color:var(--blue2)}
+.chips button.on{background:var(--pink);color:var(--on)}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:8px 16px;font-weight:500;background:var(--blues);color:var(--blue2)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.go{width:100%;margin-top:18px;padding:13px;font:600 17px 'Mali','Prompt',sans-serif;background:linear-gradient(120deg,var(--pink) 0%,var(--pink) 46%,var(--blue) 54%,var(--blue) 100%);color:#fff;border-radius:16px}
+button.go:disabled{opacity:.55;cursor:wait}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--bg2)}
+.chk input{accent-color:var(--pink);width:18px;height:18px;margin-top:2px;flex:none}
+#msg{font-size:14px;margin-top:10px;color:var(--mut)}
+#msg.err{color:var(--pink2);font-weight:500}
+#msg a{color:var(--blue2);font-weight:600}
+.book{display:flex;border-radius:16px;overflow:hidden;background:var(--bg);border:2px solid var(--line);margin-top:10px}
+.spine{width:22px;flex:none;background:linear-gradient(180deg,var(--pink) 0%,var(--pink) 46%,var(--blue) 54%,var(--blue) 100%)}
+.bk{padding:16px 14px;min-width:0}
+.bk h3{margin:0;font:700 20px/1.3 'Mali','Prompt',sans-serif;overflow-wrap:anywhere}
+.bk .a{margin-top:6px;font-weight:500;color:var(--pink2)}
+.bk .t,.bk .m{font-size:13px;color:var(--mut)}
+.bk .s{margin-top:8px;font-size:13px;color:var(--blue2);font-weight:500}
+.bk .s i{font-style:normal;background:var(--blue);color:var(--on);border-radius:8px;padding:0 8px;margin-left:4px}
+.bk .g{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.bk .g span{background:var(--pinks);color:var(--pink2);border-radius:999px;padding:0 10px;font-size:12px}
+.bk .d{margin-top:10px;font-size:13px;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+details{margin-top:14px;font-size:13px;color:var(--mut)}
+summary{cursor:pointer;color:var(--blue2)}
+footer{text-align:center;padding:16px;color:var(--mut);font-size:13px}
+</style>
+<script src="lib/jszip.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>📚 Clover Meta Editor</h1>
+  <p>แก้ชื่อเรื่อง ผู้แต่ง ผู้แปล สำนักพิมพ์ ปีที่พิมพ์ เล่มที่ เรื่องย่อ และหมวดหนังสือ ของไฟล์ .epub และ .cpdf</p>
+</header>
+<main>
+  <label id="drop"><input type="file" id="file" accept=".epub,.cpdf,application/epub+zip" hidden>
+    <b>เลือกไฟล์ .epub หรือ .cpdf หรือลากมาวางตรงนี้</b>
+    <small>ทำงานในเบราว์เซอร์ทั้งหมด ไฟล์ไม่ถูกอัปโหลดไปไหน</small></label>
+  <p id="msg" role="status"></p>
+
+  <div id="work" hidden>
+    <section class="box">
+      <div class="file"><span class="tag" id="kind"></span><b id="fn"></b><button type="button" id="other">เลือกไฟล์อื่น</button></div>
+      <label class="f">ชื่อหนังสือ<input type="text" id="f_title" maxlength="200"></label>
+      <div class="g2">
+        <label class="f">ชื่อผู้แต่ง<input type="text" id="f_author" maxlength="120"><small class="h">หลายคนคั่นด้วยจุลภาค ( , )</small></label>
+        <label class="f">ผู้แปล<input type="text" id="f_trans" maxlength="120"></label>
+      </div>
+      <div class="g3">
+        <label class="f">สำนักพิมพ์<input type="text" id="f_pub" maxlength="120"></label>
+        <label class="f">ปีที่พิมพ์<input type="text" id="f_year" inputmode="numeric" maxlength="8" placeholder="2567"></label>
+        <label class="f">เล่มที่ (vol)<input type="text" id="f_vol" inputmode="decimal" maxlength="16" placeholder="1"></label>
+      </div>
+      <label class="f">ชื่อชุด / ซีรีส์<input type="text" id="f_series" maxlength="200"></label>
+      <label class="f">หมวดหนังสือ / genre<input type="text" id="f_genre" maxlength="200" placeholder="นิยาย, แฟนตาซี"></label>
+      <div class="chips" id="chips" aria-label="เลือกหมวดด่วน"></div>
+      <label class="f">รายละเอียด / เรื่องย่อ<textarea id="f_desc" maxlength="3000"></textarea></label>
+      <label class="chk" id="extrow" hidden><input type="checkbox" id="ext" checked><span>เขียนฟิลด์เพิ่มสำหรับ .cpdf (สำนักพิมพ์ ปี เล่มที่ หมวด ชื่อชุด)<small class="h">เก็บเป็นรหัส 5–9 ต่อจาก 1–4 ที่ตัวอ่านเดิมใช้ ตัวอ่านที่ไม่รู้จักควรข้ามไปเอง ถ้า fw ยังไม่อ่านรหัสนี้ ให้ปิดตัวเลือกนี้</small></span></label>
+      <button type="button" class="go" id="save">บันทึกและดาวน์โหลด</button>
+      <details><summary>ระบบเขียนอะไรลงไฟล์</summary>
+        <p><b>EPUB</b> แก้ไฟล์ OPF: dc:title, dc:creator, dc:contributor (ผู้แปล, role trl), dc:publisher, dc:date, dc:description, dc:subject (หมวด) และ calibre:series / calibre:series_index (ชุดและเล่มที่) เนื้อหา ปก และไฟล์อื่นไม่ถูกแตะ</p>
+        <p><b>CPDF</b> เขียนบล็อกข้อมูลหนังสือ (CMT1) ใหม่ แล้วปรับตำแหน่งใน header ให้ตรง ข้อมูลหน้าและสารบัญไม่ถูกแตะ</p></details>
+    </section>
+    <aside class="box" id="pv">
+      <h2>ตัวอย่างบนเครื่อง</h2>
+      <div class="book"><div class="spine"></div><div class="bk">
+        <h3 id="pT"></h3><div class="a" id="pA"></div><div class="t" id="pTr"></div><div class="m" id="pP"></div>
+        <div class="s" id="pSw" hidden><span id="pS"></span><i id="pV"></i></div>
+        <div class="g" id="pG"></div><div class="d" id="pD"></div>
+      </div></div>
+    </aside>
+  </div>
+</main>
+<footer>🌸 ทำงานในเครื่องคุณ · เหมาะกับ Clover Reader</footer>
+<script>
+const $=i=>document.getElementById(i);
+const DC='http://purl.org/dc/elements/1.1/',OPF='http://www.idpf.org/2007/opf';
+const KEYS=['title','author','trans','pub','year','series','vol','genre','desc'];
+const LIM={title:200,author:120,trans:120,pub:120,year:8,vol:16,genre:200,series:200,desc:3000};
+const GENRES=['นิยาย','แฟนตาซี','โรแมนซ์','สืบสวน','ไลท์โนเวล','มังงะ','วิทยาศาสตร์','ประวัติศาสตร์','จิตวิทยา','พัฒนาตนเอง','ธุรกิจ','สยองขวัญ'];
+let S=null;
+const split=s=>s.split(/\s*[,;、]\s*/).filter(Boolean);
+const vals=()=>{const o={};for(const k of KEYS)o[k]=$('f_'+k).value.replace(/\r\n?/g,'\n').trim().slice(0,LIM[k]);return o};
+function fill(v){for(const k of KEYS)$('f_'+k).value=v[k]||'';prev();chipSync()}
+function mk(t,c){const e=document.createElement(t);if(c)e.className=c;return e}
+function prev(){
+  const v=vals();
+  $('pT').textContent=v.title||'(ยังไม่มีชื่อเรื่อง)';
+  $('pA').textContent=v.author||'ไม่ระบุผู้แต่ง';
+  $('pTr').textContent=v.trans?'แปลโดย '+v.trans:'';
+  $('pP').textContent=[v.pub,v.year].filter(Boolean).join(' · ');
+  $('pS').textContent=v.series;$('pV').textContent=v.vol?'เล่ม '+v.vol:'';$('pV').hidden=!v.vol;$('pSw').hidden=!(v.series||v.vol);
+  $('pG').replaceChildren(...split(v.genre).map(g=>{const s=mk('span');s.textContent=g;return s}));
+  $('pD').textContent=v.desc;
+}
+function chipSync(){const cur=split($('f_genre').value);document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',cur.includes(b.textContent)))}
+GENRES.forEach(g=>{const b=mk('button');b.type='button';b.textContent=g;b.onclick=()=>{const c=split($('f_genre').value),i=c.indexOf(g);i<0?c.push(g):c.splice(i,1);$('f_genre').value=c.join(', ');prev();chipSync()};$('chips').append(b)});
+KEYS.forEach(k=>$('f_'+k).addEventListener('input',()=>{prev();if(k==='genre')chipSync()}));
+
+/* ---------- EPUB ---------- */
+const kids=(md,n)=>[...md.children].filter(e=>e.namespaceURI===DC&&e.localName===n);
+const role=e=>e.getAttributeNS(OPF,'role')||e.getAttribute('opf:role')||'';
+const nm=(md,n)=>[...md.children].filter(e=>e.localName==='meta'&&e.getAttribute('name')===n);
+const pm=(md,p)=>[...md.children].find(e=>e.localName==='meta'&&e.getAttribute('property')===p);
+const tx=e=>e?e.textContent.trim():'';
+async function loadEpub(buf){
+  const zip=await JSZip.loadAsync(buf);
+  const c=zip.file('META-INF/container.xml');if(!c)throw new Error('ไม่พบ container.xml ในไฟล์ EPUB');
+  const cd=new DOMParser().parseFromString(await c.async('string'),'application/xml');
+  const rf=cd.getElementsByTagName('rootfile')[0].getAttribute('full-path');
+  const doc=new DOMParser().parseFromString(await zip.file(rf).async('string'),'application/xml');
+  if(doc.getElementsByTagName('parsererror').length)throw new Error('อ่านไฟล์ OPF ไม่ได้');
+  const md=doc.getElementsByTagNameNS('*','metadata')[0];
+  let au=kids(md,'creator');const a2=au.filter(e=>!role(e)||role(e)==='aut');if(a2.length)au=a2;
+  const sc=nm(md,'calibre:series')[0],si=nm(md,'calibre:series_index')[0];
+  const v={title:tx(kids(md,'title')[0]),author:au.map(tx).join(', '),
+    trans:kids(md,'contributor').filter(e=>role(e)==='trl').map(tx).join(', '),
+    pub:tx(kids(md,'publisher')[0]),year:(tx(kids(md,'date')[0]).match(/\d{4}/)||[''])[0],
+    desc:tx(kids(md,'description')[0]),genre:kids(md,'subject').map(tx).join(', '),
+    series:sc?sc.getAttribute('content'):tx(pm(md,'belongs-to-collection')),
+    vol:si?si.getAttribute('content'):tx(pm(md,'group-position'))};
+  return{kind:'epub',zip,rf,doc,md,v};
+}
+async function saveEpub(v){
+  const{doc,md}=S;
+  if(!v.title)throw new Error('ต้องมีชื่อหนังสือ');
+  const mkd=(n,t,r)=>{const e=doc.createElementNS(DC,'dc:'+n);e.textContent=t;if(r)e.setAttributeNS(OPF,'opf:role',r);return e};
+  const one=(n,t)=>{const l=kids(md,n);l.slice(1).forEach(e=>e.remove());if(!t)l.forEach(e=>e.remove());else if(l[0])l[0].textContent=t;else md.appendChild(mkd(n,t))};
+  one('title',v.title);one('publisher',v.pub);one('date',v.year);one('description',v.desc);
+  kids(md,'creator').filter(e=>!role(e)||role(e)==='aut').forEach(e=>e.remove());
+  split(v.author).forEach(n=>md.appendChild(mkd('creator',n,'aut')));
+  kids(md,'contributor').filter(e=>role(e)==='trl').forEach(e=>e.remove());
+  split(v.trans).forEach(n=>md.appendChild(mkd('contributor',n,'trl')));
+  kids(md,'subject').forEach(e=>e.remove());
+  split(v.genre).forEach(n=>md.appendChild(mkd('subject',n)));
+  const setM=(n,t)=>{nm(md,n).forEach(e=>e.remove());if(t){const m=doc.createElementNS(md.namespaceURI,'meta');m.setAttribute('name',n);m.setAttribute('content',t);md.appendChild(m)}};
+  setM('calibre:series',v.series);setM('calibre:series_index',v.vol);
+  [['belongs-to-collection',v.series],['group-position',v.vol]].forEach(([p,t])=>{const e=pm(md,p);if(e){if(t)e.textContent=t;else e.remove()}});
+  S.zip.file(S.rf,'<?xml version="1.0" encoding="utf-8"?>\n'+new XMLSerializer().serializeToString(doc));
+  S.zip.file('mimetype','application/epub+zip',{compression:'STORE'});
+  return S.zip.generateAsync({type:'blob',mimeType:'application/epub+zip',compression:'DEFLATE'});
+}
+
+/* ---------- CPDF ---------- */
+const KM=0x5a17c3e9,K=[0xA9B777AB,0xB8345E81,0xF5C4982F,0x9618D781].map(x=>(x^KM)>>>0);
+const rotl=(x,k)=>((x<<k)|(x>>>(32-k)))>>>0;
+const mix=h=>{h>>>=0;h=(h^(h>>>16))>>>0;h=Math.imul(h,0x85EBCA6B)>>>0;h=(h^(h>>>13))>>>0;h=Math.imul(h,0xC2B2AE35)>>>0;return(h^(h>>>16))>>>0};
+function ksInit(nonce,id){let x=(K[0]^Math.imul(nonce,0x9E3779B1)^Math.imul(id,0x85EBCA6B)^0x5BD1E995)>>>0;const s=[];for(let i=0;i<4;i++){x=(x+0x9E3779B9)>>>0;s.push(mix((x^K[(i+1)&3])>>>0))}if(!(s[0]|s[1]|s[2]|s[3]))s[0]=1;return{s,w:0,n:0}}
+function ksByte(k){if(k.n===0){const s=k.s,r=Math.imul(rotl(Math.imul(s[1],5),7),9)>>>0,t=(s[1]<<9)>>>0;s[2]=(s[2]^s[0])>>>0;s[3]=(s[3]^s[1])>>>0;s[1]=(s[1]^s[2])>>>0;s[0]=(s[0]^s[3])>>>0;s[2]=(s[2]^t)>>>0;s[3]=rotl(s[3],11);k.w=r;k.n=4}const b=k.w&255;k.w>>>=8;k.n--;return b}
+function xorKs(b,id,nonce){const k=ksInit(nonce,id),o=new Uint8Array(b.length);for(let i=0;i<b.length;i++)o[i]=b[i]^ksByte(k);return o}
+function hdrCheck(hv){const u=o=>hv.getUint32(o,true);let c=mix((K[1]^u(8))>>>0);c=mix((c^hv.getUint16(12,true)^u(16))>>>0);c=mix((c^u(20))>>>0);return mix((c^u(24)^K[2])>>>0)}
+const IDS=[['title',1],['author',2],['trans',3],['desc',4],['pub',5],['year',6],['vol',7],['genre',8],['series',9]];
+async function loadCpdf(buf){
+  const u=new Uint8Array(buf);
+  if(u.length<32||String.fromCharCode(...u.subarray(0,4))!=='MCX1')throw new Error('ไม่ใช่ไฟล์ .cpdf ที่รองรับ');
+  const nonce=new DataView(buf).getUint32(4,true),hd=u.slice(0,32);
+  hd.set(xorKs(hd.subarray(8),0xFFFFFF00,nonce),8);
+  const hv=new DataView(hd.buffer);
+  if(hdrCheck(hv)!==hv.getUint32(28,true))throw new Error('header ของไฟล์ไม่ผ่านการตรวจสอบ');
+  const tp=hv.getUint32(20,true);if(tp<32||tp>u.length)throw new Error('โครงสร้างไฟล์ผิดปกติ');
+  let ms=tp;const v={},dec=new TextDecoder();
+  if(tp>=40&&u[tp-4]===67&&u[tp-3]===77&&u[tp-2]===84&&u[tp-1]===49){
+    const n=new DataView(buf).getUint32(tp-8,true);
+    if(n<=tp-40){ms=tp-8-n;let q=ms;const end=tp-8;
+      while(q+3<=end){const id=u[q],len=u[q+1]|(u[q+2]<<8);if(q+3+len>end)break;
+        const f=IDS.find(x=>x[1]===id);if(f)v[f[0]]=dec.decode(u.subarray(q+3,q+3+len));q+=3+len}}
+  }
+  return{kind:'cpdf',u,nonce,hd,ms,tp,v,ext:Object.keys(v).some(k=>IDS.findIndex(x=>x[0]===k)>3)||!Object.keys(v).length};
+}
+function saveCpdf(v){
+  const{u,nonce,hd,ms,tp}=S,enc=new TextEncoder(),ps=[];let n=0;
+  for(const[k,id]of IDS){if(id>4&&!$('ext').checked)continue;const b=enc.encode(v[k]||'');if(!b.length||b.length>65535)continue;ps.push(Uint8Array.of(id,b.length&255,b.length>>8),b);n+=3+b.length}
+  let mb=new Uint8Array(0);
+  if(n){mb=new Uint8Array(n+8);let q=0;for(const p of ps){mb.set(p,q);q+=p.length}new DataView(mb.buffer).setUint32(n,n,true);mb.set([67,77,84,49],n+4)}
+  const delta=ms+mb.length-tp,h=hd.slice(),hv=new DataView(h.buffer);
+  hv.setUint32(20,ms+mb.length,true);
+  const toc=hv.getUint32(24,true);if(toc)hv.setUint32(24,toc+delta,true);
+  hv.setUint32(28,hdrCheck(hv),true);
+  h.set(xorKs(h.subarray(8),0xFFFFFF00,nonce),8);
+  return new Blob([h,u.subarray(32,ms),mb,u.subarray(tp)],{type:'application/octet-stream'});
+}
+
+/* ---------- UI ---------- */
+function msg(t,err){const m=$('msg');m.className=err?'err':'';m.textContent=t}
+async function openFile(f){
+  if(!f)return;msg('');
+  try{
+    const buf=await f.arrayBuffer(),n=f.name.toLowerCase();
+    if(n.endsWith('.epub'))S=await loadEpub(buf);else if(n.endsWith('.cpdf'))S=await loadCpdf(buf);else throw new Error('รองรับเฉพาะไฟล์ .epub และ .cpdf');
+    S.fn=f.name;$('fn').textContent=f.name;$('kind').textContent=S.kind==='epub'?'EPUB':'CPDF';$('kind').classList.toggle('p',S.kind==='cpdf');
+    $('extrow').hidden=S.kind!=='cpdf';if(S.kind==='cpdf')$('ext').checked=true;
+    fill(S.v);$('work').hidden=false;
+  }catch(e){S=null;$('work').hidden=true;msg('เปิดไฟล์ไม่ได้: '+e.message,true)}
+}
+$('file').onchange=e=>{openFile(e.target.files[0]);e.target.value=''};
+$('other').onclick=()=>$('file').click();
+const dz=$('drop');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>openFile(e.dataTransfer.files[0]));
+$('save').onclick=async()=>{
+  if(!S)return;const btn=$('save');btn.disabled=true;msg('กำลังบันทึก…');
+  try{
+    const v=vals(),blob=S.kind==='epub'?await saveEpub(v):saveCpdf(v);
+    const url=URL.createObjectURL(blob),a=mk('a');a.href=url;a.download=S.fn;a.textContent='ดาวน์โหลด '+S.fn;
+    const m=$('msg');m.className='';m.textContent='บันทึกแล้ว · '+(blob.size/1048576).toFixed(2)+' MB ';m.append(a);a.click();
+  }catch(e){msg('บันทึกไม่สำเร็จ: '+e.message,true)}
+  btn.disabled=false;
+};
+</script>
+<style id="mimee-css">#mimee-foot{text-align:center;padding:22px 12px calc(26px + env(safe-area-inset-bottom,0px))}#mimee-foot span{display:inline-block;background:#fff0f7;color:#c21f77;border:1.5px solid #ffc4de;border-radius:999px;padding:6px 16px;font:600 14px/1.4 Prompt,"IBM Plex Sans Thai",system-ui,sans-serif}#mimee-home{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147482000;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #ffb3d6;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:22px;text-decoration:none}</style><div id="mimee-foot"><span>Made with 🩷 by Mimee</span></div><a id="mimee-home" href="index.html" aria-label="กลับเมนู">🏠</a></body>
+</html>
